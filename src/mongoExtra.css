@@ -1,0 +1,117 @@
+.mgFilter,
+.mgBatch,
+.mgNote {
+  border: 1px solid color-mix(in srgb, var(--forest) 21%, var(--line));
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.mgFilter summary {
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 700;
+}
+.mgFilter summary svg {
+  vertical-align: middle;
+}
+.mgFilter summary small {
+  margin-left: 10px;
+  font-weight: 450;
+}
+.mgFilter[open] summary {
+  margin-bottom: 12px;
+}
+.mgFilter code {
+  flex: 1 1 180px;
+  overflow-wrap: anywhere;
+  max-height: 90px;
+  overflow: auto;
+}
+.mgRule,
+.mgValues {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.mgRule {
+  margin: 10px 0;
+}
+.mgRule .field {
+  margin: 0;
+  padding: 9px;
+  flex: 1 1 105px;
+}
+.mgRule input.field {
+  flex: 1.6 1 140px;
+}
+.mgRule .mgValues {
+  flex: 2 1 155px;
+}
+.mgApp .mgRisk:not(:disabled) {
+  color: #b93c28;
+}
+.dark .mgApp .mgRisk:not(:disabled) {
+  color: #ffab93;
+}
+.mgApp button.mgDanger:not(:disabled) {
+  background: #a52a18;
+  color: white;
+}
+.mgApp .mgDbOps {
+  margin: 0 0 22px;
+}
+.mgDbOps button {
+  flex: 1 1 auto;
+}
+.mgApp .mgDrop {
+  margin: 0 0 12px;
+}
+.mgApp .mgBatch {
+  margin-top: 10px;
+}
+.mgBatch strong {
+  color: var(--forest);
+}
+.mgApp .mgModal .mgActions {
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+.mgModal pre {
+  max-height: 210px;
+  overflow: auto;
+}
+.mgModal .mgAlert {
+  margin: 12px 0;
+}
+.mgGrid input[type='checkbox'] {
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.mgApp .mgGrid td:first-child {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .mgRule {
+    padding: 10px 0;
+    border-block: 1px solid var(--line);
+  }
+  .mgRule .mgValues {
+    flex: 1 1 100%;
+  }
+  .mgBatch .space {
+    display: none;
+  }
+  .mgFilter,
+  .mgBatch {
+    padding: 10px;
+  }
+  .mgApp .mgRule .field {
+    font-size: 13px;
+  }
+}

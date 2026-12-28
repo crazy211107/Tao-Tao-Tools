@@ -1,0 +1,144 @@
+.app .localIcon.toyIcon {
+  display: grid;
+  place-items: center;
+  background-size: 100% 100%;
+  border-radius: 29%;
+  box-shadow:
+    inset 0 3px 3px #ffffff85,
+    inset 0 -4px 4px #36140020,
+    0 4px 6px #25211019;
+  transform: scale(0.82) rotate(-5deg);
+  color: white;
+}
+.app .localIcon.toyIcon svg {
+  width: 62%;
+  height: 62%;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 2px 1px #0002);
+}
+.app.directory .indexRow .categoryLine {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.app.directory .indexRow .categoryLine button {
+  flex: none;
+  padding-inline: clamp(7px, 0.7vw, 12px);
+  font-size: 14px;
+}
+.app.directory button.onlyLocal {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: var(--soft);
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.app.directory button.onlyLocal svg {
+  width: 16px;
+  height: 16px;
+}
+.app.directory button.onlyLocal:hover {
+  background: var(--hover);
+}
+.app.directory button.onlyLocal[aria-pressed='true'] {
+  color: var(--onAccent);
+  background: var(--accentSurface);
+}
+.app .serviceNote {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+}
+.app .barOption {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  margin: 5px 0;
+  font-size: 13px;
+}
+.app .barOption input {
+  accent-color: var(--accent);
+}
+.localDrop {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 15px;
+}
+.app .localDrop .drop {
+  margin: 0 auto 12px;
+  width: 100%;
+  padding: 22px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 132px;
+  flex-direction: column;
+  border: 1.5px dashed var(--line);
+  border-radius: 15px;
+  font-size: 14px;
+  background: var(--hover);
+  color: var(--ink);
+}
+.app .localDrop .drop:hover {
+  border-color: var(--accent);
+}
+.localDrop .drop span,
+.localHint {
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.7;
+}
+.app .localDrop .drop img.picture {
+  max-height: 190px;
+  max-width: 94%;
+  object-fit: contain;
+}
+.orderFile {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 3px;
+}
+.orderFile span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.orderFile button {
+  font-size: 17px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.orderFile button:hover {
+  background: var(--hover);
+}
+.orderFile button:disabled {
+  opacity: 0.3;
+}
+@media (max-width: 760px) {
+  .app.directory .indexRow .categoryLine {
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .app.directory button.onlyLocal {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .app.directory .indexRow .categoryLine + .space:after {
+    display: none;
+  }
+}

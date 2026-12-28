@@ -1,0 +1,217 @@
+/* The page headings are illustrated. Editors, tables and previews of user work keep their original colors. */
+.app {
+  --atlas: url('./day.webp');
+  --wash: #dceeff;
+  --station: #498bf1;
+  --leaf: #52aa8a;
+  --photo: url('./postcards.webp');
+  --crop: 100% 100%;
+  --zoom: 205% auto;
+}
+.app.dark {
+  --atlas: url('./night.webp');
+  --wash: #1d345a;
+  --station: #79adff;
+  --leaf: #51d0ac;
+}
+.app:not(.skyHome, .canvasApp) {
+  background: linear-gradient(var(--wash) 0, transparent 370px), var(--bg);
+}
+.app .atlasNav > button:hover {
+  color: var(--green);
+}
+.app .secondary,
+.app .icon {
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.app .secondary {
+  border-radius: 12px;
+}
+.app .secondary:hover {
+  border-color: var(--pop);
+}
+.app .popup {
+  border-radius: 20px;
+  box-shadow:
+    0 28px 112px #05163445,
+    inset 0 0 0 1px var(--line);
+}
+.app .popup::backdrop {
+  background: #081a3673;
+  backdrop-filter: blur(7px);
+}
+.app .studio.popup {
+  background: linear-gradient(145deg, var(--wash), transparent 40%), var(--card);
+}
+.app .studio .brief {
+  border-radius: 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.app .studio .versions button {
+  border-radius: 20px;
+}
+.app .studio .trials {
+  border-radius: 15px;
+}
+.app .quickFind input::placeholder {
+  color: var(--soft);
+}
+/* Portfolio print mounts */
+.app .shelfTop {
+  margin: clamp(10px, 3vw, 52px) 0 33px;
+}
+.shelf .shelfTop h1 {
+  font-size: clamp(26px, 2.6vw, 46px);
+  letter-spacing: -0.06em;
+}
+.shelf .shelfTop h1:after {
+  content: 'Portfolio';
+  font: 600 0.88em/0.9 var(--script);
+  display: inline-block;
+  letter-spacing: 0;
+  color: var(--green);
+  rotate: -7deg;
+  margin-left: 16px;
+}
+.shelf .shelfFind {
+  border-radius: 40px;
+  box-shadow: var(--soft-shadow);
+}
+.shelf .shelfFind input {
+  flex: 1;
+}
+.app .shelf div.empty {
+  min-height: clamp(340px, 34vw, 620px);
+  padding: 6%;
+  justify-items: start;
+  text-align: left;
+  align-content: center;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, var(--wash), transparent 70%),
+    var(--atlas) 72% center/cover;
+  border-radius: 24px;
+  gap: 12px;
+  box-shadow: var(--soft-shadow);
+}
+.shelf .empty > svg {
+  display: none;
+}
+.app .shelf .empty h2 {
+  font-size: clamp(21px, 2.1vw, 36px);
+  letter-spacing: -0.05em;
+}
+.app .shelf .empty p {
+  margin: 0;
+}
+.app .shelf .empty .inkBtn svg {
+  width: 17px;
+  height: 17px;
+}
+.app .shelf .piece {
+  border-color: transparent;
+  box-shadow: var(--soft-shadow);
+}
+.app .shelf .openWork > div {
+  margin: 9px 9px 12px;
+  border-radius: 10px;
+}
+.app .shelf .piece:hover {
+  box-shadow: 0 10px 32px -16px #1d518060;
+}
+.app .shelf .pieceActions {
+  margin: 14px;
+  border-top: 1px dashed var(--line);
+  padding-top: 9px;
+}
+@media (max-width: 730px) {
+  .app .shelf div.empty {
+    min-height: 410px;
+    padding: 26px 16px;
+    justify-items: center;
+    align-content: end;
+    text-align: center;
+    background:
+      linear-gradient(transparent 25%, var(--wash) 67%),
+      var(--atlas) 88% 0 / auto 64% no-repeat;
+  }
+  .app .shelf .empty p {
+    font-size: 13px;
+  }
+  .app .shelf .empty a {
+    margin-top: 8px;
+  }
+  .app .shelfTop {
+    gap: 8px;
+  }
+  .app .shelfTop > div:first-child {
+    margin-bottom: 11px;
+  }
+}
+/* Graph controls sit on an airy drafting sheet. Node previews are exact exports. */
+.app.canvasApp {
+  --typeset: 'DM Sans Variable', 'Noto Sans SC Variable', sans-serif;
+}
+.board .boardTop {
+  background: linear-gradient(115deg, var(--wash), var(--card) 60%);
+  border-bottom: none;
+  box-shadow: 0 1px 12px #2a4b7012;
+  z-index: 1;
+}
+.board .boardTop input:hover,
+.board .boardTop input:focus {
+  background: var(--paper);
+}
+.board .stage .react-flow {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--wash) 55%, var(--bg)),
+    var(--bg) 60%,
+    color-mix(in srgb, var(--wash) 40%, var(--bg))
+  );
+}
+.board .stage .tile {
+  border-radius: 17px;
+  box-shadow:
+    0 2px 4px #183d6308,
+    0 10px 20px -12px #163e6826;
+  transition: box-shadow 0.22s;
+}
+.board .stage .tile.chosen,
+.board .stage .react-flow__node:focus-visible .tile {
+  box-shadow:
+    0 0 0 2px var(--hot),
+    0 0 0 6px #468eff1c,
+    0 10px 20px #1434a310;
+}
+.board .stage .nodeTitle {
+  background: linear-gradient(145deg, var(--hover), transparent);
+  border-radius: inherit;
+}
+.board .stage .floater,
+.board .stage .react-flow__controls,
+.board .stage .react-flow__minimap {
+  box-shadow: var(--soft-shadow);
+  border-radius: 17px;
+}
+.board .stage .kit,
+.board .stage .kit .inkBtn,
+.board .stage .exportKit,
+.board .boardTop .saveWork {
+  border-radius: 30px;
+}
+.board .stage .react-flow__handle:hover {
+  box-shadow: 0 0 0 5px #4e88ef40;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .catalog.grid article:before,
+  .app .grid .glyph,
+  .app .piece,
+  .board .stage .tile {
+    transition: none;
+  }
+}

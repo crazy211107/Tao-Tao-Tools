@@ -1,0 +1,1002 @@
+/* 4.4 — porcelain surfaces, dark blue type and a vermilion accent.
+   The artwork is local, with a second lighting pass for dark mode. */
+.app.toolDesk:is(.directory, .inside) {
+  --bar: 66px;
+  --wrap: min(94vw, 1512px);
+  --pad: clamp(18px, 2.4vw, 54px);
+  --bg: #fafbfe;
+  --card: #fff;
+  --ink: #101b3b;
+  --soft: #53617c;
+  --line: #dfe5ef;
+  --hover: #eef3fb;
+  --tint: #fff0e7;
+  --hot: #ff5b20;
+  --green: #be3e0b;
+  --pop: #f76229;
+  --face: #f7faff;
+  --lip: #dce5f1;
+  --case: #edf2fb;
+  --shade: 0 2px 3px #1e356008, 0 6px 17px -8px #25457818;
+  --accentSurface: #101d42;
+  --onAccent: #fff;
+  --source: #e4efff;
+  --result: #e1f6ef;
+  --risk: #ffebe9;
+  --deep: 0 1px 3px #173e7314, 0 8px 20px -10px #1d396c22;
+  font-family: 'DM Sans Variable', 'Noto Sans SC Variable', sans-serif;
+}
+.app.toolDesk:is(.directory, .inside).dark {
+  --bg: #0e1422;
+  --ink: #f4f7ff;
+  --line: #303e57;
+  --card: #192237;
+  --soft: #b1bfd6;
+  --hover: #253552;
+  --tint: #4b2b21;
+  --green: #ff9972;
+  --hot: #ff8047;
+  --pop: #ffc2a6;
+  --face: #182137;
+  --lip: #0c1222;
+  --case: #111a2b;
+  --shade: 0 6px 16px #0002;
+  --deep: 0 3px 16px #03091955;
+  --accentSurface: #dfebff;
+  --onAccent: #132149;
+  --source: #213858;
+  --result: #143b38;
+  --risk: #572b31;
+}
+.app.toolDesk:is(.directory, .inside) .masthead {
+  background: var(--card);
+  padding-inline: max(3vw, calc((100vw - 1512px) / 2));
+  box-shadow: 0 1px 9px #21365805;
+  gap: clamp(22px, 3.4vw, 62px);
+}
+.app.toolDesk .wordmark strong,
+.app.toolDesk .wordmark span {
+  font-weight: 840;
+}
+.app.toolDesk .atlasNav .jump {
+  font-weight: 640;
+  font-size: 15px;
+  color: var(--ink);
+}
+.app.toolDesk .atlasNav .jump:after {
+  rotate: 0deg;
+  background: var(--hot);
+  height: 3px;
+}
+.app.toolDesk .atlasNav .jump[aria-current='page']:after {
+  transform: scaleX(1);
+}
+.app.toolDesk .wordmark img {
+  filter: drop-shadow(0 2px 2px #842a1926);
+}
+.app.toolDesk .atlasNav .jump:hover {
+  color: var(--green);
+}
+.app.toolDesk .atlasNav .jump svg,
+.app.directory .headerSearch {
+  display: none;
+}
+.app.toolDesk .headActions {
+  gap: 10px;
+}
+.app.toolDesk .headActions svg {
+  width: 21px;
+  height: 21px;
+}
+.app.directory main {
+  padding-top: 16px;
+}
+.toyIcon {
+  display: block;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.toyIcon.atlasA {
+  background-image: url('./tools-a.webp');
+}
+.toyIcon.atlasB {
+  background-image: url('./tools-b.webp');
+}
+.choices .toyIcon {
+  width: 35px;
+}
+.app.directory .finder {
+  position: relative;
+  margin: 0 0 14px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  min-height: 96px;
+  padding: 20px 3.6%;
+  background: var(--hover);
+}
+.toyScene,
+.handTitle {
+  display: none;
+}
+.app.directory .finder.showScene {
+  height: clamp(208px, 18.4vw, 296px);
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(115deg, #eaf3ff, #bbd7fc 40%, #afcffb);
+  gap: clamp(19px, 1.95vw, 32px);
+  padding-left: 4.1%;
+}
+.app.directory.dark .finder.showScene {
+  background: linear-gradient(112deg, #101e46, #080f2d 44%, #0b163c);
+}
+.showScene .toyScene {
+  display: block;
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  aspect-ratio: 3;
+  background: url(./day.webp) right center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 24%);
+  z-index: -1;
+  pointer-events: none;
+}
+.dark .showScene .toyScene {
+  background-image: url(./night.webp);
+}
+.showScene .deskTitle h1 {
+  font-size: clamp(45px, 4.65vw, 72px);
+  letter-spacing: -0.045em;
+  font-weight: 925;
+  line-height: 1.17;
+}
+.showScene .deskTitle {
+  gap: clamp(14px, 1.5vw, 26px);
+}
+.showScene .toolNumber {
+  display: none;
+}
+.showScene .handTitle {
+  display: inline-block;
+  position: relative;
+  color: #fa501a;
+  transform: rotate(-8deg);
+  font:
+    600 clamp(35px, 3.7vw, 59px) / 1 Caveat,
+    cursive;
+}
+.dark .showScene .handTitle {
+  color: #ff874f;
+}
+.app .handTitle svg {
+  width: 106%;
+  height: auto;
+  position: absolute;
+  bottom: -0.18em;
+  left: 3%;
+  fill: currentColor;
+  stroke: none;
+}
+.app.directory .searchWell {
+  width: min(47%, 640px);
+  background: var(--card);
+  height: clamp(46px, 3.8vw, 58px);
+  border: 1px solid #7e92b74d;
+  box-shadow:
+    0 3px 5px #294c8910,
+    0 10px 21px -6px #30518b32;
+  padding: 0 15px 0 18px;
+  gap: 12px;
+}
+.app.directory .searchWell input {
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+.app.directory .searchWell > svg {
+  width: 22px;
+  height: 22px;
+}
+.app.directory .searchWell:focus-within {
+  border-color: #536dd9;
+  box-shadow:
+    0 0 0 3px #608cfa33,
+    0 6px 16px #124d891a;
+}
+.app.directory .searchWell kbd {
+  font: 600 13px 'DM Sans Variable';
+  padding: 5px 8px;
+  min-width: 28px;
+  border-radius: 7px;
+  background: var(--face);
+}
+.shortcutTray,
+.shortcutTray a,
+.trayLabel,
+.shortcutLinks,
+.shortcutTray button {
+  display: flex;
+  align-items: center;
+}
+.shortcutTray {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 8px 1.55%;
+  box-shadow: var(--shade);
+  gap: 1.4%;
+  font-size: 14px;
+  font-weight: 650;
+}
+.trayLabel {
+  font-size: 16px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.app .trayLabel svg {
+  width: 23px;
+  height: 23px;
+  stroke: #f69a13;
+  fill: #ffca24;
+  filter: drop-shadow(0 2px 1px #dc770738);
+}
+.shortcutLinks {
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  justify-content: space-evenly;
+  position: relative;
+  padding: 0 1%;
+}
+.shortcutLinks:before,
+.shortcutLinks:after {
+  position: absolute;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--line);
+  left: 0;
+  content: '';
+}
+.shortcutLinks:after {
+  right: 0;
+  left: auto;
+}
+.shortcutTray a {
+  min-width: 0;
+  gap: 6px;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.shortcutTray a span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shortcutTray a:hover {
+  background: var(--hover);
+}
+.shortcutTray .toyIcon {
+  width: clamp(33px, 3vw, 47px);
+  transition: transform 0.21s;
+}
+.shortcutTray a:hover .toyIcon {
+  transform: translateY(-2px) rotate(-8deg);
+}
+.shortcutTray button {
+  gap: 7px;
+  white-space: nowrap;
+}
+.shortcutTray button:hover {
+  color: var(--green);
+}
+.app.directory .indexRow {
+  padding: 0;
+  margin: 19px 0 16px;
+  border: 0;
+}
+.app.directory .categoryLine {
+  gap: clamp(5px, 0.85vw, 16px);
+}
+.app.directory .categoryLine button {
+  color: var(--ink);
+  border-radius: 9px;
+  font-weight: 630;
+  font-size: 15px;
+  padding-inline: clamp(13px, 1.12vw, 19px);
+}
+.app.directory .categoryLine button svg {
+  display: none;
+}
+.app.directory .indexRow .toggle .icon {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  width: 37px;
+  height: 34px;
+}
+.app.directory .indexRow .toggle {
+  gap: 6px;
+}
+.app.directory .indexRow .sort select {
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--ink);
+}
+.app.directory .indexRow .toggle .icon[aria-pressed='true'],
+.app.directory .categoryLine button[aria-pressed='true'] {
+  background: var(--accentSurface);
+  color: var(--onAccent);
+  border-color: var(--accentSurface);
+  box-shadow: 0 3px 6px #0617341f;
+}
+.app.directory .catalog.grid {
+  gap: clamp(10px, 1vw, 16px);
+}
+.app.directory .catalog article {
+  border: 1px solid var(--line);
+  box-shadow: var(--shade);
+  background: var(--card);
+  border-radius: 15px;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+  min-width: 0;
+}
+.app.directory .catalog article:before {
+  display: none;
+}
+.app.directory .catalog.grid article a {
+  gap: clamp(9px, 0.85vw, 16px);
+  min-height: clamp(100px, 7.6vw, 118px);
+  padding: 12px 31px 12px clamp(10px, 1vw, 17px);
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: center;
+}
+.app.directory .grid article a > div {
+  min-width: 0;
+}
+.app.directory .grid .toyIcon {
+  width: clamp(64px, 5.9vw, 92px);
+  transition: transform 0.26s cubic-bezier(0.18, 0.75, 0.25, 1.2);
+}
+.app.directory .grid article h3 {
+  font-size: clamp(16px, 1.22vw, 19px);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  font-weight: 780;
+  margin: 0 0 5px;
+}
+.app.directory .grid article p {
+  font-size: clamp(13px, 0.97vw, 14px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.app.directory .catalog .star:not(.marked) {
+  color: var(--soft);
+}
+.app.directory .catalog .star:hover {
+  color: #e77b13;
+}
+.app.directory .grid article .star {
+  top: 7px;
+  right: 5px;
+}
+.app.directory .catalog .star svg {
+  width: 17px;
+  height: 17px;
+}
+.app.directory .catalog.list {
+  gap: 6px;
+}
+.app.directory .catalog.list article {
+  border-radius: 11px;
+}
+.app.directory .catalog.list article a {
+  padding: 8px 150px 8px 16px;
+}
+.app.directory .catalog.list article h3 {
+  margin: 0;
+}
+.app.directory .catalog.list .toyIcon {
+  width: 44px;
+}
+.app.directory .catalog article:is(:hover, :focus-within) {
+  border-color: #92addc;
+  box-shadow: 0 10px 24px -10px #26508b40;
+  transform: translateY(-2px);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app.directory .grid article:hover .toyIcon {
+    transform: perspective(340px) rotateX(var(--lift, 0deg)) rotateY(var(--lean, 0deg)) translateZ(16px)
+      rotate(-4deg);
+  }
+  .app.directory .grid article:active .toyIcon {
+    transform: scale(0.94);
+  }
+}
+.app .popup:has(.customTray) {
+  width: min(580px, 94vw);
+  max-height: 91dvh;
+}
+.customTray .line span,
+.customTray p {
+  font-size: 13px;
+  color: var(--soft);
+}
+.customTray :is(label, footer, .chosenTools > div) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chosenTools {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.chosenTools > div {
+  border-radius: 10px;
+  background: var(--hover);
+  padding: 6px;
+  gap: 4px !important;
+}
+.customTray .toyIcon {
+  width: 31px;
+}
+.chosenTools b {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+}
+.app .customTray svg {
+  width: 16px;
+  height: 16px;
+}
+.chosenTools button {
+  width: 26px;
+  height: 29px;
+  border-radius: 6px;
+}
+.chosenTools button:enabled:hover {
+  background: var(--card);
+  color: var(--green);
+}
+.customTray label {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+.customTray input {
+  border: none;
+  background: none;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.customTray label:focus-within {
+  outline: 2px solid var(--green);
+}
+.toolPicker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-height: 31vh;
+  overflow: auto;
+  margin: 12px 0 16px;
+  padding: 3px;
+}
+.toolPicker button {
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 9px;
+  justify-content: start;
+  text-align: left;
+}
+.toolPicker button:disabled {
+  opacity: 0.68;
+}
+.toolPicker button:enabled:hover {
+  background: var(--hover);
+}
+.toolPicker button[aria-pressed='true'] {
+  background: var(--tint);
+}
+.toolPicker button svg {
+  margin-left: auto;
+  color: var(--green);
+}
+.customTray footer {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 14px;
+}
+/* The shared editor keeps the legacy mobile three-pane navigation and worker state. */
+.app.toolDesk.inside:not(.dark) {
+  --bg: #eff3fb;
+}
+.app.inside .detailTitle .toyIcon {
+  width: 72px;
+}
+.app.inside .detailTitle > .icon:first-child {
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shade);
+}
+.app.inside .detailTitle .secondary {
+  box-shadow: none;
+  background: transparent;
+  border-color: transparent;
+  font-weight: 610;
+  font-size: 14px;
+}
+.app.inside .detailTitle .secondary:hover {
+  background: var(--card);
+  border-color: var(--line);
+}
+.app.inside .workspace .panel {
+  box-shadow: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.app.inside .workspace .config {
+  background: var(--card);
+}
+.app.inside .workspace .panel .mode {
+  border: 1px solid transparent;
+  box-shadow: none;
+  background: none;
+  color: var(--ink);
+  font-weight: 620;
+  transition: background 0.16s;
+}
+.app.inside .workspace .panel .mode:hover {
+  background: var(--hover);
+}
+.app.inside .workspace .panel .mode[aria-pressed='true'] {
+  background: var(--accentSurface);
+  color: var(--onAccent);
+  box-shadow: 0 2px 4px #0c215217;
+}
+.app.inside .workspace .config .example {
+  background: var(--hover);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: none;
+}
+.app.inside .workspace .config .example:hover {
+  color: var(--green);
+}
+.app.inside .workspace .inputPanel > .panelTop {
+  background: var(--source);
+}
+.app.inside .workspace .outputPanel > .panelTop {
+  background: var(--result);
+}
+.app.inside .workspace .badResult > .panelTop {
+  background: var(--risk);
+}
+.app.inside .panelMark {
+  display: inline-grid;
+  place-items: center;
+  color: #357ae3;
+}
+.app.inside .outputPanel .panelMark {
+  color: #169d69;
+}
+.app.inside .badResult .panelMark {
+  color: #dc4a2c;
+}
+.app.inside.dark .panelMark {
+  color: #96c8ff;
+}
+.app.inside.dark .outputPanel .panelMark {
+  color: #69edbb;
+}
+.app.inside.dark .badResult .panelMark {
+  color: #ffb49e;
+}
+.app.inside .workspace .panelMark svg {
+  width: 21px;
+  height: 21px;
+}
+.app.inside .panelTop .primary {
+  background: linear-gradient(135deg, #f9701f, #e94b0d);
+  border: 1px solid #f2732c;
+  box-shadow: 0 2px 3px #ba53151f;
+}
+.app.inside .panelTop button:not(.primary):enabled:hover {
+  background: var(--card);
+}
+.app.inside .panel .foot {
+  background: var(--face);
+  color: var(--soft);
+}
+.actionWord,
+.panelSplit {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .workspace:not([data-compact]) .actionWord {
+    display: inline;
+  }
+  .app.inside .workspace .panelTop {
+    font-size: 17px;
+  }
+  .app.inside .workspace .panelTop button {
+    padding-inline: 8px;
+    font-size: 14px;
+    font-weight: 570;
+  }
+  .app.inside .workspace .panelTop .primary {
+    padding-inline: 14px;
+  }
+  .app.inside main {
+    padding-top: 12px;
+  }
+  .app.inside .detailTitle {
+    min-height: 70px;
+    margin-bottom: 12px;
+  }
+  .app.inside .workspace .config > .panelTop {
+    display: none;
+  }
+  .app.inside .workspace .config {
+    padding: 12px 16px;
+  }
+  .app.inside .workspace .modeStrip {
+    gap: 4px;
+  }
+  .app.inside .workspace .modeStrip button.mode {
+    font-size: 14px;
+    padding-inline: clamp(9px, 0.95vw, 18px);
+    position: relative;
+  }
+  .app.inside .workspace .modeStrip button.mode svg {
+    display: none;
+  }
+  .app.inside .workspace .modeStrip button.mode + .mode:before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 24%;
+    height: 52%;
+    border-left: 1px solid var(--line);
+  }
+  .app.inside .workspace .modeStrip button.mode:is([aria-pressed='true'], [aria-pressed='true'] + button):before {
+    opacity: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .app.toolDesk.inside .workspace[data-tool] {
+    position: relative;
+    grid-template-columns: clamp(342px, calc(var(--ratio) - 8px), calc(100% - 358px)) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .app.inside .workspace .panelSplit {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    grid-row: 2;
+    top: 50%;
+    left: clamp(350px, var(--ratio), calc(100% - 350px));
+    translate: -50% -50%;
+    z-index: 3;
+    width: 35px;
+    height: 35px;
+    cursor: col-resize;
+    touch-action: none;
+    background: var(--card);
+    border-radius: 50%;
+    box-shadow: 0 2px 9px #0d2d5026;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .app.inside .panelSplit svg {
+    width: 19px;
+    height: 19px;
+  }
+  .panelSplit svg:last-child,
+  .panelSplit:is(:hover, :focus-visible, :active) svg:first-child,
+  .workspace:has(.codeHost.zoom) .panelSplit {
+    display: none !important;
+  }
+  .app.inside .panelSplit:is(:hover, :focus-visible, :active) svg:last-child {
+    display: block !important;
+    color: var(--green);
+  }
+}
+@media (max-width: 1199px) {
+  .app.toolDesk .atlasNav .jump {
+    font-size: 14px;
+  }
+  .app.directory .categoryLine button {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  .shortcutTray a {
+    font-size: 13px;
+    padding: 2px;
+    gap: 3px;
+  }
+  .shortcutTray button span {
+    display: none;
+  }
+  .app.directory .catalog.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .app.toolDesk .headActions {
+    gap: 1px;
+  }
+  .app.directory .catalog.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shortcutLinks {
+    overflow-x: auto;
+    justify-content: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .shortcutLinks a {
+    flex: none;
+    margin-right: 12px;
+  }
+  .shortcutLinks:after {
+    display: none;
+  }
+  .app.directory .categoryLine {
+    overflow: auto;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .app.directory .categoryLine button {
+    flex: none;
+  }
+  .app.directory .finder.showScene {
+    height: 21vw;
+    min-height: 174px;
+  }
+  .showScene .deskTitle h1 {
+    font-size: 40px;
+  }
+  .showScene .handTitle {
+    font-size: 32px;
+  }
+  .app.directory .searchWell {
+    height: 43px;
+  }
+}
+@media (max-width: 730px) {
+  .app.toolDesk:is(.directory, .inside) {
+    --bar: 58px;
+    --wrap: 93vw;
+    --pad: 12px;
+  }
+  .app.toolDesk:is(.directory, .inside) .masthead {
+    padding: 0 3.5vw;
+    gap: 5px;
+  }
+  .app.directory main {
+    padding-top: 12px;
+  }
+  .app.directory .finder {
+    margin-bottom: 10px;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    min-height: 0;
+  }
+  .app.directory .finder:not(.showScene) {
+    flex-wrap: wrap;
+  }
+  .app.directory .finder:not(.showScene) .searchWell {
+    min-width: 156px;
+  }
+  .app.directory .finder.showScene {
+    height: clamp(162px, 38vw, 216px);
+    min-height: 0;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 14px 14px;
+  }
+  .showScene .toyScene {
+    height: 71%;
+    right: -1%;
+    mask-image:
+      linear-gradient(to right, transparent 13%, #000 53%), linear-gradient(to top, transparent, #000 12%);
+    mask-composite: intersect;
+  }
+  .showScene .deskTitle {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    align-items: start;
+    margin-left: 3%;
+  }
+  .showScene .deskTitle h1 {
+    font-size: clamp(29px, 7vw, 42px);
+  }
+  .showScene .handTitle {
+    font-size: clamp(23px, 5.2vw, 34px);
+  }
+  .app.directory .showScene .searchWell {
+    width: 100%;
+    flex: none;
+    height: 41px;
+    padding: 0 12px;
+    gap: 7px;
+    border-radius: 11px;
+  }
+  .app.directory .searchWell input {
+    font-size: 14px;
+  }
+  .app.directory .searchWell > svg {
+    width: 17px;
+    height: 17px;
+  }
+  .app.directory .searchWell button {
+    display: none;
+  }
+  .shortcutTray {
+    padding: 8px 10px;
+    gap: 10px;
+    border-radius: 13px;
+  }
+  .trayLabel {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .app .trayLabel svg {
+    width: 16px;
+    height: 16px;
+  }
+  .shortcutLinks {
+    scrollbar-width: none;
+  }
+  .shortcutLinks a {
+    gap: 1px;
+    flex-direction: column;
+    min-width: 68px;
+    margin: 0 4px;
+    font-size: 11px;
+  }
+  .shortcutLinks .toyIcon {
+    width: 37px;
+  }
+  .app.directory .indexRow {
+    margin: 10px 0;
+    gap: 5px;
+  }
+  .app.directory .indexRow .categoryLine + .space:after {
+    display: block;
+    color: var(--soft);
+    font-size: 13px;
+  }
+  .app.directory .categoryLine {
+    gap: 5px;
+  }
+  .app.directory .categoryLine button {
+    font-size: 13px;
+    height: 32px;
+  }
+  .app.directory .catalog.grid {
+    gap: 10px;
+  }
+  .app.directory .catalog.grid article a {
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 11px 13px 14px;
+  }
+  .app.directory .grid .toyIcon {
+    width: 54px;
+  }
+  .app.directory .grid article h3 {
+    font-size: 14px;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .app.directory .grid article p {
+    font-size: 12px;
+  }
+  .app.directory .catalog.list article a {
+    padding: 8px 39px 8px 9px;
+    gap: 7px;
+  }
+  .app.directory .catalog.list .tag {
+    display: none;
+  }
+  .app.inside .detailTitle .toyIcon {
+    width: 41px;
+  }
+  .app.inside .detailTitle .secondary {
+    font-size: 0;
+    padding: 0;
+  }
+  .app.inside .workspace .panelMark svg {
+    width: 17px;
+    height: 17px;
+  }
+  .app .popup:has(.customTray) section {
+    padding: 15px;
+  }
+  .chosenTools {
+    grid-template-columns: 1fr;
+    max-height: 24dvh;
+    overflow: auto;
+  }
+  .toolPicker {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 400px) {
+  .app.directory .grid article h3 {
+    font-size: 13px;
+  }
+  .app.directory .catalog.grid article a {
+    padding: 9px 10px;
+  }
+  .app.inside .detailTitle .toyIcon {
+    width: 35px;
+  }
+  .app.inside .workspace .panelMark {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shortcutTray a:hover .toyIcon,
+  .app.directory .catalog article:is(:hover, :focus-within) {
+    transform: none;
+  }
+}
+.app .customTray .primary {
+  background: var(--accentSurface);
+  color: var(--onAccent);
+  border-radius: 9px;
+}
+.app .customTray .primary:enabled:hover {
+  background: var(--hot);
+  color: #fff;
+}
+.app.toolDesk .workspace .outputPanel .hljs-string {
+  color: #af430e;
+}
+.app.toolDesk .workspace .outputPanel .hljs-number {
+  color: #097655;
+}
+.app.toolDesk.dark .workspace .outputPanel .hljs-string {
+  color: #ffb78d;
+}
+.app.toolDesk.dark .workspace .outputPanel .hljs-number {
+  color: #8de6c4;
+}
+.app.inside .workspace .panelTop button:focus-visible,
+.app.directory .categoryLine button:focus-visible {
+  outline: 2px solid #719cf5;
+}
+@media (min-width: 1100px) and (max-width: 1250px) {
+  .app.inside .workspace .modeStrip button.mode {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .app.directory .grid article p {
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict'
+export async function flowSmoke(p, url, snap = async () => {}) {
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  p.setDefaultTimeout(15000)
+  await snap('v4')
+  await p.goto(url + '#create')
+  await p.waitForURL('**/#create')
+  await p.locator('.ideaField input').fill('落日收藏计划')
+  await p.locator('.ideaField button').click()
+  const finished = async (n) => {
+    await p.waitForFunction((n) => document.querySelectorAll('.tile .complete,.tile.broken').length === n, n)
+    assert.deepEqual(await p.locator('.tile .nodeError').allTextContents(), [])
+  }
+  await finished(7)
+  await p.waitForTimeout(400)
+  await snap('kit')
+  assert.match(await p.locator('.finalFile').textContent(), /HTML/)
+  const [zip] = await Promise.all([p.waitForEvent('download'), p.locator('.zipAll').click()])
+  assert.ok(zip.suggestedFilename().endsWith('.zip'))
+  const save = async () => {
+    await p.locator('.saveWork').click()
+    await p.waitForURL(/#canvas\?id=/)
+    await p.locator('.boardTop small').getByText('已保存').waitFor()
+  }
+  await save()
+  const [graph] = await Promise.all([p.waitForEvent('download'), p.getByTitle('导出工作流 JSON').click()])
+  const graphFile = await graph.path()
+  const title = await p.locator('.boardTop input').inputValue()
+  await p.locator('.boardTop a[href="#library"]').click()
+  await p.locator('.openWork').first().click()
+  await finished(7)
+  assert.equal(await p.locator('.boardTop input').inputValue(), title)
+  await p.locator('.nodeTitle').filter({ hasText: '创意文本' }).first().click()
+  await p.locator('.draftNode').fill('海浪回声')
+  await p.waitForFunction(() => !document.querySelectorAll('.tile .complete').length)
+  await p.locator('.runNode').click()
+  await p.locator('.tile .complete').waitFor()
+  await p.locator('.runAll').click()
+  await finished(7)
+  await save()
+  for (const [key, n] of [
+    ['print', 3],
+    ['brand', 5],
+    ['image', 5],
+    ['data', 4],
+    ['table', 3],
+    ['site', 4],
+  ]) {
+    await p.goto(url + '#canvas?template=' + key)
+    await finished(n)
+    if (key === 'print') await snap('board')
+    await save()
+  }
+  await p.goto(url + '#library')
+  await p.locator('.piece').first().waitFor()
+  await p.waitForTimeout(2100)
+  await snap('shelf')
+  await p.getByPlaceholder('搜索作品名称').fill('收藏计划')
+  assert.equal(await p.locator('.piece').count(), 1)
+  await p.getByTitle('复制作品').click()
+  await p.locator('.piece').nth(1).waitFor()
+  p.once('dialog', (e) => e.accept())
+  await p.getByTitle('删除作品').first().click()
+  await p.waitForFunction(() => document.querySelectorAll('.piece').length === 1)
+  await p.locator('.shelf input[type=file]').setInputFiles(graphFile)
+  await p.locator('.runAll').click()
+  await finished(7)
+  await p.goto(url + '#canvas?template=blank')
+  await p.locator('[data-node="idea"]').click()
+  await p.locator('.draftNode').fill('ABC')
+  await p.locator('.addNode').click()
+  await p.locator('[data-node="base64"]').click()
+  await p.locator('.runAll').click()
+  await finished(2)
+  assert.match(await p.locator('.inspector .previewPane').innerText(), /QUJD/)
+  const port = p.locator('.inspectBody select').first()
+  await port.selectOption('')
+  assert.equal(await p.locator('.react-flow__edge').count(), 0)
+  await port.selectOption({ index: 1 })
+  await p.locator('.react-flow__edge').first().waitFor({ state: 'attached' })
+  await p.locator('.runNode').click()
+  await finished(2)
+  await save()
+  await p.setViewportSize({ width: 375, height: 812 })
+  await p.goto(url + '#all')
+  await snap('mobile4')
+  await p.goto(url + '#canvas?template=print')
+  await finished(3)
+  await p.locator('.nodeTitle').first().click()
+  await p.locator('.inspector').waitFor()
+  await p.waitForTimeout(1700)
+  await snap('mobileCanvas')
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+  await p.goto(url + '#json')
+  await p.locator('.miniSample').click()
+  await p.locator('.dock button').nth(2).click()
+  await p.locator('.toFlow').click()
+  await finished(2)
+  assert.deepEqual(errors, [])
+  console.log(
+    'Flow builder, six templates, partial rerun, ZIP, cache, library CRUD, import, wiring, mobile and tool handoff passed',
+  )
+}

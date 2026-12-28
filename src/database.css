@@ -1,0 +1,715 @@
+.tdapp,
+.tdgrid > * {
+  min-width: 0;
+}
+.tdstrip,
+.tdactions,
+.kactions,
+.tdapp h3,
+.tdprofile,
+.tdtables button,
+.kwrite h3,
+.tdapp .tdwarning {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tdstrip,
+.tdactions,
+.kactions {
+  flex-wrap: wrap;
+}
+.tdstrip {
+  border-radius: 12px;
+  background: #212b2b;
+  color: #f5f8f6;
+  padding: 15px 20px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.tdstrip > svg:first-child {
+  color: #8ee0cc;
+}
+.tdstrip > span {
+  color: #bfceca;
+  font: 12px var(--codefont);
+}
+.tdstrip button {
+  color: inherit;
+}
+.tdgrid {
+  display: grid;
+  grid-template-columns: minmax(238px, 1fr) minmax(0, 2.4fr);
+  gap: 16px;
+  align-items: start;
+}
+.tdgrid > section {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(18px, 2vw, 28px);
+  background: var(--card);
+}
+.tdgrid h2,
+.kwrite h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.tdapp h3,
+.kwrite h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.tdgrid p,
+.kwrite p {
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.tdgrid fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.tdfields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.tdgrid label,
+.kwrite label {
+  display: grid;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 13px;
+  min-width: 0;
+  margin: 12px 0;
+}
+.tdgrid input:not([type='checkbox']),
+.tdgrid select,
+.kwrite input,
+.kwrite select,
+.kwrite textarea {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--card);
+  padding: 9px 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  font: 14px inherit;
+  border-radius: 8px;
+}
+.tdgrid .tdwarning {
+  color: var(--ink);
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.tdgrid .tdwarning input {
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.tdprofile {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  margin-bottom: 10px;
+}
+.tdprofile button:first-child {
+  display: grid;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tdprofile small {
+  color: var(--soft);
+}
+.tdgrid .dberror,
+.kwrite .dberror {
+  color: var(--ink);
+  border-left: 3px solid #e75521;
+  background: var(--tint);
+  padding: 9px 12px;
+}
+.tdactions {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.tdactions select {
+  width: auto;
+}
+.tdactions button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--green);
+  font-weight: 650;
+}
+.tdactions button:not(.primary, .secondary) {
+  padding: 7px;
+  border-radius: 6px;
+}
+.tdapp button:hover:not(.primary),
+.kwrite button:hover:not(.primary) {
+  color: var(--green);
+}
+.tdgrid .secondary,
+.tdgrid .primary {
+  min-height: 38px;
+}
+.tdwork section:first-child > select {
+  margin-top: 16px;
+}
+.tdwork section:last-child > .tdactions:first-child {
+  margin-top: 0;
+}
+.tdeditor {
+  height: 230px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.tdeditor .codeHost:not(.zoom) {
+  height: 100%;
+  min-height: 0;
+}
+.tdtables {
+  max-height: 52vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.tdtables button {
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+.tdtables svg {
+  flex-shrink: 0;
+}
+.tdtables button:hover {
+  background: var(--tint);
+}
+.tdresult {
+  overflow: auto;
+  max-height: 47vh;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.tdresult table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 13px var(--codefont);
+  color: var(--ink);
+  text-align: left;
+}
+.tdresult th,
+.tdresult td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: pre;
+  max-width: 650px;
+  overflow: auto;
+}
+.tdresult th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  color: var(--green);
+}
+.kactions {
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+.app .kwrite {
+  width: min(94vw, 610px);
+  color: var(--ink);
+  overflow: auto;
+}
+.app .kwrite > section {
+  padding: 22px;
+  max-height: 88vh;
+  overflow: auto;
+}
+.kwrite pre,
+.kwrite textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 var(--codefont);
+  resize: vertical;
+}
+.kwrite pre {
+  max-height: 32vh;
+  overflow: auto;
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 12px;
+}
+@media (max-width: 780px) {
+  .tdgrid,
+  .tdfields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .tdgrid {
+    gap: 14px;
+  }
+  .tdgrid:not(.tdwork) > section:first-child {
+    order: 2;
+  }
+  .tdtables {
+    max-height: 190px;
+  }
+  .tdstrip {
+    padding: 12px;
+  }
+  .tdstrip > span {
+    order: 3;
+    width: 100%;
+  }
+  .tdactions {
+    gap: 6px;
+  }
+  .tdeditor {
+    height: 210px;
+  }
+  .tdprofile button {
+    max-width: 82%;
+  }
+}
+.tdapp {
+  --codefont: Consolas, monospace;
+}
+.app .signalShelf {
+  --inset: clamp(18px, 2vw, 28px);
+  overflow: hidden;
+}
+.radio .kstart > .signalShelf {
+  --inset: clamp(18px, 2vw, 32px);
+}
+.signalArt {
+  position: relative;
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 22px;
+  background: radial-gradient(ellipse at 60% 70%, #29544f, #15282b 80%);
+  color: #fff;
+  isolation: isolate;
+}
+.signalArt.stream {
+  background: radial-gradient(ellipse at 73% 70%, #604135, #2e2928 80%);
+}
+.app .signalArt svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 220px;
+}
+.signalArt strong,
+.signalArt small {
+  position: absolute;
+  left: var(--inset);
+  top: 14%;
+  font:
+    700 clamp(17px, 1.7vw, 25px) 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.signalArt small {
+  top: calc(14% + 2.05rem);
+  font: 600 10px monospace;
+  color: #99e8d7;
+  letter-spacing: 0.12em;
+}
+.signalArt.stream small {
+  color: #ffaf7e;
+}
+@keyframes relay {
+  to {
+    stroke-dashoffset: -138;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signalArt .travel {
+    animation: relay 6s linear infinite;
+  }
+}
+.tdstrip {
+  background: #183534;
+  padding: 10px 16px;
+}
+.tdstrip button {
+  padding: 7px 10px;
+  border: 1px solid #ffffff38;
+  border-radius: 8px;
+}
+.tdstrip .designOpen {
+  color: #123e36;
+  background: #98edd4;
+  font-weight: 650;
+}
+.app .tdstrip .designOpen:hover {
+  background: #cbf9e8;
+  color: #143b32;
+}
+.app .tdstrip button:not(.designOpen):hover {
+  color: white;
+  background: #ffffff1c;
+}
+.tdgrid input:focus,
+.tdgrid select:focus,
+.kwrite :is(input, select, textarea):focus,
+.kstart :is(input, select):focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.tdwork > section {
+  padding: 18px;
+}
+.tdwork .tdactions select {
+  max-width: 155px;
+}
+.tdgrid .tdquick {
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.tdquick span {
+  color: var(--soft);
+}
+.tdtables button[aria-pressed='true'],
+.tdops button[aria-pressed='true'],
+.radio .kt button[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--tint);
+  font-weight: 650;
+}
+.tdresult tbody tr:hover {
+  background: var(--tint);
+}
+.tdtrend {
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.tdtrend summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 650;
+}
+.app .tdtrend > svg {
+  display: block;
+  width: 100%;
+  height: 132px;
+  background: #142f31;
+  border-radius: 9px;
+  cursor: crosshair;
+}
+.tdtrend input[type='range'] {
+  accent-color: #279782;
+}
+.app .kwrite {
+  max-height: 92dvh;
+}
+.app .kwrite.tdesigner {
+  width: min(94vw, 1000px);
+}
+.app .kwrite > section {
+  max-height: 91dvh;
+  padding: clamp(16px, 2vw, 28px);
+}
+.tdops {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 9px 0;
+  margin-bottom: 16px;
+}
+.tdops button {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.tdsplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.tdsplit > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tdcolumns {
+  margin: 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.fieldrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 7px 0;
+}
+.fieldrow select {
+  max-width: 40%;
+  padding-inline: 6px;
+  font: 13px monospace;
+}
+.fieldrow input[type='number'] {
+  max-width: 70px;
+}
+.fieldrow button {
+  flex: none;
+}
+.tdcode,
+.app .kwrite:not(.tdesigner) pre {
+  background: #142f31;
+  color: #e0fff4;
+  border: 1px solid #335958;
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 14px;
+}
+.tdcode {
+  position: sticky;
+  top: 0;
+}
+.tdcode .line {
+  gap: 12px;
+}
+.tdcode small {
+  color: #b4cec9;
+}
+.tdcode pre {
+  background: transparent;
+  min-height: 135px;
+  padding: 16px 0;
+  margin: 0 0 12px;
+  border-block: 1px solid #ffffff20;
+  border-radius: 0;
+  color: #90ebc5;
+  font:
+    14px/1.8 Consolas,
+    monospace;
+}
+.kcurrent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 13px;
+}
+.kcurrent b {
+  max-width: min(34vw, 420px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+.kcurrent small,
+.kcurrent span {
+  color: var(--soft);
+  white-space: nowrap;
+}
+.app .kactions {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  margin-top: 12px;
+}
+.app .kactions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.kactions button.primary {
+  order: 1;
+}
+.kpartition {
+  display: flex;
+  gap: 4px;
+  height: 28px;
+}
+.kpartition i {
+  background: #42958b;
+  flex: 1;
+  border-radius: 4px;
+}
+.kpartition .adding {
+  background: repeating-linear-gradient(-45deg, #f18c51 0 4px, #f3ae81 4px 8px);
+}
+.composeInfo {
+  background: var(--paper);
+  padding: 6px 12px;
+  border-radius: 9px;
+}
+.kwrite input[hidden] {
+  display: none;
+}
+.app .kwrite textarea {
+  font:
+    14px/1.65 Consolas,
+    monospace;
+}
+@media (max-width: 780px) {
+  .tdsplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .tdcode {
+    position: static;
+  }
+  .tdcode pre {
+    min-height: 52px;
+  }
+  .tdops button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .tdwork > section {
+    padding: 13px;
+  }
+  .app .kactions {
+    gap: 5px;
+    padding: 9px;
+  }
+  .kcurrent {
+    width: 100%;
+  }
+  .app .kactions button {
+    padding: 6px 8px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .app .kactions button svg {
+    display: none;
+  }
+  .kactions > .space {
+    display: none;
+  }
+  .tdstrip .space {
+    display: none;
+  }
+  .tdstrip {
+    font-size: 12px;
+  }
+  .tdstrip button {
+    flex: 1;
+  }
+}
+.app .tdesigner header.line {
+  position: static;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  border: none;
+}
+.app .kwrite pre {
+  resize: none;
+}
+.app .kcomposer {
+  width: min(94vw, 960px);
+}
+.sendGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 24px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.sendGrid > div {
+  min-width: 0;
+}
+.sendGrid > div:first-child > label:first-child {
+  margin-top: 0;
+}
+.payload {
+  background: #1f282b;
+  color: #fff;
+  padding: 16px 18px 0;
+  border-radius: 12px;
+}
+.kwrite .payload label,
+.kwrite .payload p {
+  color: #cad9dc;
+}
+.kwrite .payload textarea {
+  background: #151d1f;
+  color: #fdd9ab;
+  border: 1px solid #475454;
+  min-height: 180px;
+}
+.payload .composeInfo {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.payload .composeInfo span {
+  color: #ffb985;
+  font-family: Consolas, monospace;
+}
+.payload .composeInfo button:not(.secondary) {
+  color: #fff;
+}
+.tdactions.tdquick,
+.tdresult th {
+  background: color-mix(in srgb, var(--card), var(--ink) 4%);
+}
+.tdactions.tdquick b {
+  color: var(--green);
+  margin-right: 4px;
+}
+.tdtables button {
+  border-radius: 8px;
+}
+.app .tdops button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 780px) {
+  .sendGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .app .kcomposer .tdfields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .app .kcomposer label {
+    margin: 7px 0;
+  }
+  .app .payload textarea {
+    height: 150px;
+    min-height: 90px;
+  }
+  .tdsplit.reviewing .tdcode {
+    order: -1;
+  }
+}
+.app .kcomposer .payload .composeInfo .secondary {
+  background: #334448;
+  border-color: #546c70;
+  color: #f5ffff;
+}
+.app .kcomposer .payload .composeInfo .secondary:hover {
+  background: #45575a;
+  border-color: #ffb985;
+}
+.app .kcomposer .payload .composeInfo .secondary:focus-visible {
+  outline: 2px solid #ffb985;
+  outline-offset: 2px;
+}

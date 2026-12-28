@@ -1,0 +1,26 @@
+button.dbJump {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  background: #c2efdd;
+  color: #104d40;
+  border: 1px solid transparent;
+}
+button.dbJump:hover {
+  background: #125848;
+  color: white;
+}
+.sessionDuration {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 58%;
+}
+.sessionDuration option {
+  color: var(--ink);
+  background: var(--card);
+}

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>云化开发手册</title>
+<style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--rail:258px;--bar:70px;color-scheme:light}
+body{--bg:#fff;--soft:#f7f9fb;--line:#e2e8ed;--ink:#192d3b;--muted:#596c7b;--faint:#6b7a89;--green:#007d65;--tint:#e0f5ee;--panel:#f3f7f8;--shadow:0 3px 10px #1c344004;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+body.dark{color-scheme:dark;--bg:#111d26;--soft:#14232e;--line:#2b404d;--ink:#edf6fa;--muted:#b6c8d3;--faint:#a4b5be;--green:#60ddba;--tint:#1a423f;--panel:#1d303b;--shadow:none}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+button,input{font:inherit;border:0;color:inherit;background:none;padding:0}
+button,.brand,.navtop,summary,.actions,.start,.primary,.resume,.crumb,.pager a,.columns h2,aside strong,.query{display:flex;align-items:center;gap:9px}
+button{justify-content:center}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #35baa1;outline-offset:1px}
+.ico{display:inline-block;flex:none;width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,h3,p{margin:0}
+header{position:fixed;z-index:6;inset:0 0 auto;background:var(--bg);height:var(--bar);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 24px}
+.brand{font-size:20px;font-weight:700;gap:11px;white-space:nowrap}
+#menu,#shade{display:none}
+#search{width:min(36vw,490px);position:absolute;left:50%;transform:translateX(-50%);font-size:14px;height:40px;justify-content:start;border-radius:9px;background:var(--soft);border:1px solid var(--line);padding:0 11px 0 14px;color:var(--faint)}
+#search:hover,.files a:hover{border-color:var(--green)}
+kbd{margin-left:auto;font:12px "Segoe UI",sans-serif;border:1px solid var(--line);border-radius:5px;padding:2px 7px;background:var(--bg)}
+.actions{gap:18px;color:var(--muted);font-size:14px}
+.actions button{height:38px}.actions button:hover,.crumb a:hover,.resume:hover,.pager a:hover,.files a:hover,aside button:hover{color:var(--green)}
+#theme{border-left:1px solid var(--line);height:23px;padding-left:20px}
+nav{position:fixed;left:0;bottom:0;top:var(--bar);z-index:5;width:var(--rail);background:var(--soft);border-right:1px solid var(--line);overflow:auto;overscroll-behavior:contain;padding:22px 15px;scrollbar-width:thin}
+nav a,summary{font-size:14px;border-radius:7px}
+.navtop,nav summary{font-weight:600;font-size:15px;padding:8px 13px;gap:11px}
+.navtop{height:43px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ico:last-child{margin-left:auto;width:15px;transform:rotate(-90deg);color:var(--faint)}
+details[open]>summary .ico:last-child{transform:none}
+nav details{margin:13px 0}
+nav details a{position:relative;display:block;color:var(--muted);padding:6px 4px 6px 44px;line-height:22px}
+nav details a:before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;background:var(--line)}
+nav a:hover,nav summary:hover,#results a:hover{background:var(--panel);color:var(--green)}
+nav [aria-current]{background:var(--tint);color:var(--green);font-weight:600}
+nav details [aria-current]:before{background:var(--green);width:3px;top:5px;bottom:5px;border-radius:4px}
+.materials{border-top:1px solid var(--line);border-radius:0;margin-top:15px;padding-top:14px;height:52px}
+main{margin-left:var(--rail);padding:calc(var(--bar) + 36px) clamp(30px,3.9vw,76px) 54px;outline:none}
+.hero,.columns,.reader,.files{max-width:1220px;margin:auto}
+.hero{background:linear-gradient(110deg,#effaf6 10%,#e4faf3 54%,#cbf3e9);border:1px solid #d2eee6;border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(246px,20vw,300px);isolation:isolate}
+.art{position:absolute;height:100%;width:49%;right:0;top:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.intro{padding:34px 0 35px clamp(30px,3vw,55px);width:58%}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1px;color:var(--green);display:flex;align-items:center;gap:10px}
+.eyebrow i{width:22px;height:3px;background:var(--green);border-radius:2px}
+.intro h1{font-size:clamp(32px,2.85vw,46px);letter-spacing:-.02em;line-height:1.35;margin:10px 0}
+.intro p{font-size:15px;color:#475f63;max-width:33em;text-wrap:pretty}
+.start{margin-top:24px;gap:18px;flex-wrap:wrap}
+.primary{color:white;background:#008269;font-weight:600;padding:10px 21px;border-radius:8px;gap:16px;font-size:15px;box-shadow:0 3px 6px #00745e1c}
+.primary:hover{background:#006754}.primary .ico,.more .ico,.resume .ico{width:17px}
+.resume{font-size:13px;color:var(--muted)}
+.dark .hero{background:linear-gradient(105deg,#173636,#16453d);border-color:#235b53}
+.dark .intro p{color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3vw,50px);margin-top:34px}
+.columns h2{font-size:21px;gap:11px;margin-bottom:17px}
+.columns h2 .ico{color:var(--green);width:24px;height:24px;stroke-width:2}
+#steps,#commands{border:1px solid var(--line);border-radius:14px;padding:0 24px;box-shadow:var(--shadow);height:calc(100% - 52px);display:flex;flex-direction:column}
+#steps a,#commands a,.files a{display:flex;align-items:center;gap:18px;flex:1;position:relative}
+#steps a{min-height:93px;padding:15px 0}
+#steps a:not(:last-child):after{content:"";position:absolute;bottom:0;right:0;left:58px;border-bottom:1px solid var(--line)}
+#steps a:not(:last-child):before{content:"";position:absolute;top:calc(50% + 22px);left:19px;height:calc(100% - 44px);border-left:2px dotted #92cfbf}
+.number,.chip{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--tint);color:var(--green);border-radius:50%;font:600 16px "Segoe UI",sans-serif}
+#steps strong{font-size:17px}
+#steps p,.files p{font-size:14px;color:var(--muted);margin-top:4px}
+#steps .ico,#commands a>.ico,.files a>.ico:last-child{margin-left:auto;color:var(--faint);width:18px;transition:transform .18s}
+#steps a:hover strong,#commands a:hover strong,#steps a:hover .ico,#commands a:hover>.ico{color:var(--green)}
+#steps a:hover .ico,#commands a:hover>.ico{transform:translateX(3px)}
+#steps a:hover .number{color:white;background:#008269}
+#commands a{gap:13px;min-height:61px}
+#commands a+a{border-top:1px solid var(--line)}
+#commands strong{flex:1;min-width:0;font-size:16px;font-weight:600}
+#commands span:nth-child(3){font-size:14px;color:var(--muted)}
+#commands a>.ico{width:15px}
+.chip{border-radius:9px;width:35px;height:35px}
+.system{color:#336ec5;background:#e9f2ff}
+.process{color:#7757c4;background:#f1edff}
+.task{color:#b16b10;background:#fff3de}
+.kafka{color:#157d9d;background:#e0f6fc}
+.dark .chip{background:var(--panel);color:var(--green)}
+#commands .more{justify-content:center;color:var(--green);font-size:14px;font-weight:600;gap:7px;min-height:50px;flex:.85}
+#commands .more>.ico{margin-left:0;color:inherit;width:17px}
+.reader{display:flex;align-items:flex-start;gap:clamp(32px,4vw,76px)}
+.paper{min-width:0;flex:1;max-width:880px;margin-inline:auto}
+.crumb,aside,.pager small{color:var(--muted);font-size:14px}
+.crumb>.ico{width:15px}
+#favorite{margin-left:auto;font-size:14px;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:7px}
+#favorite .ico{width:17px}
+#favorite[aria-pressed=true]{color:var(--green);background:var(--tint)}
+#favorite[aria-pressed=true] .ico{fill:currentColor}
+article{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+article h1,.files h1{font-size:34px;line-height:1.35;margin:22px 0}
+article h2{margin:38px 0 14px;border-top:1px solid var(--line);padding-top:22px;font-size:24px;line-height:1.5}
+article h3{margin:26px 0 12px;font-size:19px}
+article :is(h1,h2,h3){scroll-margin-top:calc(var(--bar) + 18px)}
+.flash{animation:pulse 1.5s}
+@keyframes pulse{from{background:var(--tint)}to{background:transparent}}
+article p,article ul,article ol{margin:14px 0}
+article ul,article ol{padding-left:1.5em}
+article li{margin:6px 0}
+article li::marker{color:var(--green)}
+article li>p{margin:6px 0}
+article a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.missing:after{content:'未收录';display:inline-block;margin:0 5px;font-size:11px;color:var(--muted);background:var(--panel);padding:0 5px;border-radius:4px;vertical-align:2px}
+article blockquote{border-left:3px solid var(--green);padding:4px 16px;background:var(--soft);margin:16px 0}
+article img{width:589px;max-width:100%;aspect-ratio:auto 589/352;height:auto;cursor:zoom-in}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;min-width:80px}
+th{background:var(--soft)}
+code{font: .93em Consolas,monospace;color:var(--green);background:var(--tint);border-radius:4px;padding:2px 5px}
+.snippet{position:relative;margin:14px 0 20px;border-radius:10px;background:#142838;color:#edf5fa}
+pre{margin:0;overflow:auto;font:14.5px/1.75 Consolas,"Microsoft YaHei",monospace;tab-size:4;padding:17px 0 17px 20px;margin-right:85px;scrollbar-width:thin}
+.snippet button{position:absolute;right:10px;top:12px;font-size:12px;color:#c5d7df;border-radius:5px;padding:3px 7px;gap:5px}
+.snippet button:hover{background:#ffffff25;color:white}
+.snippet .ico{width:15px}
+.comment{color:#a0b4c0}.kw{color:#64e7c7}.string{color:#f8d59b}.key{color:#8cd0ff}
+.warning{color:var(--muted);font-size:13px}
+aside{width:clamp(172px,15vw,240px);position:sticky;top:calc(var(--bar) + 38px);flex:none}
+aside strong{color:var(--ink);margin-bottom:13px;font-size:15px}
+aside div{max-height:calc(100dvh - var(--bar) - 176px);overflow:auto;scrollbar-width:thin;position:relative}
+aside a,.mobiletoc a{display:block;overflow-wrap:anywhere;padding:5px 12px;border-left:2px solid var(--line)}
+aside .active,aside a:hover{color:var(--green);border-color:var(--green)}
+aside .h3,.mobiletoc .h3{padding-left:24px;font-size:13px}
+aside button{margin-top:20px;font-size:13px}
+.mobiletoc{display:none}
+.pager{display:flex;justify-content:space-between;margin-top:40px;padding:24px 0;border-top:1px solid var(--line);gap:18px}
+.pager small{display:block;font-size:12px}
+.pager a:last-child{text-align:right}
+.files{overflow-wrap:anywhere}
+.files a{margin-top:20px;border:1px solid var(--line);border-radius:10px;padding:20px}
+.files a>.ico:first-child{color:var(--green)}
+
+body:has(dialog[open]){overflow:hidden}
+dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:0;box-shadow:0 18px 70px #081d3430}
+dialog::backdrop,#shade{background:#06182e65;backdrop-filter:blur(3px)}
+#picker{margin:10vh auto 0;width:min(650px,93vw)}
+.query{padding:12px 17px;gap:14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.query span{display:flex}
+.query input{flex:1;min-width:0;outline:none;height:36px;color:var(--ink);font-size:16px}
+.query button,#zoom button{width:34px;height:34px;background:var(--soft);border-radius:8px;margin-left:auto}
+.saved .query :is(input,span){display:none}
+.saved .query:before{content:'我的收藏';font-weight:bold}
+#results{padding:10px;max-height:60dvh;overflow:auto;overflow-wrap:anywhere}
+.caption,#results>p,#clear{padding:8px 14px;font-size:14px;color:var(--muted)}
+#clear{color:var(--green)}
+#results a{display:block;padding:11px 14px;border-radius:8px}
+#results small{float:right;color:var(--muted)}
+#results p{font-size:14px;color:var(--muted)}
+#results .chosen{background:var(--tint);color:var(--green)}
+mark{background:#ffdf88;color:#3f3422}
+#zoom img{max-width:92vw;max-height:86dvh;display:block}
+#zoom button{position:absolute;right:8px;top:8px}
+#status:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:8px;font-size:14px;z-index:9}
+@media(max-height:850px){
+ nav{padding-block:14px}nav details{margin:7px 0}nav details a{padding-block:5px}
+ .columns{margin-top:25px}#steps a{min-height:82px}#commands a{min-height:53px}
+ main{padding-top:calc(var(--bar) + 27px)}.hero{min-height:230px}.intro{padding-block:26px}
+}
+@media(max-width:1250px){
+ :root{--rail:236px}
+ nav{padding-inline:11px}
+ main{padding-inline:30px}.columns{grid-template-columns:1.45fr 1fr;gap:24px}
+ #steps,#commands{padding:0 17px}
+ #steps a,#commands a{gap:12px}
+ .intro{width:60%}.art{right:-3%;width:47%}
+}
+@media(max-width:1080px){
+ aside{display:none}.mobiletoc{display:block;margin:15px 0;padding:9px 14px;background:var(--soft);border-radius:8px}
+ .mobiletoc summary{color:var(--green)}.mobiletoc a{font-size:14px;text-decoration:none}
+ .columns{grid-template-columns:minmax(0,1fr) 280px;gap:18px}
+ main{padding-inline:22px}#steps p{font-size:13px}#steps a>.ico{display:none}
+ #commands a{gap:9px}
+}
+@media(max-width:960px){
+ :root{--bar:60px;--rail:0px}header{padding:0 18px;gap:14px}#menu{display:flex;width:30px;height:44px}
+ nav{display:none;width:270px}.drawer nav,.drawer #shade{display:block}
+ #shade{position:fixed;inset:var(--bar) 0 0;z-index:4}
+ body.drawer{overflow:hidden}
+ .brand{margin-right:auto;font-size:18px}.brand svg{width:32px}
+ #search{position:static;transform:none;width:32vw}kbd{display:none}
+ .actions{gap:13px}#theme{padding-left:13px}
+ nav details a{padding-block:11px}
+}
+@media(max-width:720px){
+ main{padding:calc(var(--bar) + 18px) 17px 34px}
+ #search{width:32px;padding:0;border:0;background:none;color:var(--ink);justify-content:center}
+ #search span,#stars span{display:none}
+ header{gap:8px;padding:0 12px}.actions{gap:8px}.actions button{width:30px}#theme{padding:0;border:none}
+ .brand{font-size:17px;gap:7px}.brand svg{width:29px}
+ .columns{display:block;margin-top:23px}.columns h2{font-size:19px;margin-bottom:12px}
+ .quick{margin-top:26px}
+ #steps,#commands{height:auto}
+ #steps strong{font-size:16px}#steps a{min-height:94px}#commands a{min-height:61px;gap:16px}
+ .hero{border-radius:12px;min-height:222px}.intro{width:68%;padding:21px 0 21px 20px}
+ .intro h1{font-size:clamp(22px,5.5vw,29px)}.intro p,.eyebrow{font-size:13px}
+ .start{margin-top:16px;gap:10px}.primary{padding:9px 15px;font-size:14px;gap:10px}
+ .art{width:54%;right:-12%;top:12%}
+ .resume{font-size:12px}
+ article h1,.files h1{font-size:27px}article h2{font-size:21px}article{font-size:15px}
+ .crumb{gap:4px;font-size:12px}#favorite{font-size:12px;padding:6px;gap:4px}
+ pre{font-size:13px;margin:0;padding:40px 14px 14px}
+ .snippet button{top:0;right:3px;height:38px}
+ .pager{font-size:13px}
+}
+@media(max-width:500px){
+ .hero{align-items:start}.intro{width:100%;padding:22px 18px}.intro p{width:65%}
+ .art{width:59%;right:-11%;top:12%}.start{align-items:flex-start;flex-direction:column}
+ .intro h1{font-size:25px}.resume{max-width:68%}
+ #results small{display:block;float:none}
+}
+@media(max-width:370px){.brand svg{display:none}.brand{font-size:16px}.intro h1{font-size:22px}.art{top:16%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#exit{color:var(--green);gap:6px;background:var(--tint);border-radius:10px;font-size:14px;padding:0 12px;height:36px;flex:none}
+#exit:hover{box-shadow:inset 0 0 0 1px currentColor}
+header{justify-content:flex-start;gap:18px}.actions{margin-left:auto}
+@media(max-width:1140px){#search{position:static;transform:none;margin-left:auto;width:29vw}kbd{display:none}}
+@media(max-width:960px){#exit span{display:none}#exit{padding:0;width:34px;justify-content:center}header{gap:10px}.actions{margin-left:0}}
+@media(max-width:780px){#search{width:32px;padding:0;border:0;background:none;color:var(--ink);justify-content:center}#search span,#stars span{display:none}}
+@media(max-width:440px){.brand svg{display:none}header,.actions{gap:5px}header{padding:0 8px}.brand{font-size:16px}}
+@media(max-width:355px){.brand{font-size:14px}.actions button,#menu,#search,#exit{width:26px}header{gap:3px}}
+</style>
+</head>
+<body>
+<header>
+<button id="exit" aria-label="返回工具箱" title="返回工具箱" data-icon="back"><span>工具箱</span></button>
+<button id="menu" aria-label="展开目录" data-icon="menu"></button>
+<a href="#home" class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00876c"/><path d="M8 15 20 9l12 6-12 6z" fill="white"/><path d="m8 20 12 6 12-6M8 25l12 6 12-6" fill="none" stroke="#a0ffdf" stroke-width="2.6" stroke-linejoin="round"/></svg>云化开发手册</a>
+<button id="search" data-icon="search" aria-label="搜索文档"><span>搜索文档、配置项或命令</span><kbd>Ctrl K</kbd></button>
+<div class="actions"><button id="stars" data-icon="star" aria-label="我的收藏"><span>我的收藏</span></button><button id="theme" aria-label="切换明暗模式"></button></div>
+</header>
+<div id="shade"></div>
+<nav aria-label="文档导航"></nav>
+<main tabindex="-1"></main>
+<template id="guide">
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i>TaoTao Tools</div>
+<h1>Kafka 消费指南</h1>
+<p>按时间、分区或 Offset 导出消息，按字段筛选，并管理后台任务。</p>
+<div class="start"><a class="primary" href="#kafka" data-end="arrow">开始学习</a></div>
+</div>
+<svg class="art" viewBox="0 0 500 280" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="side"><stop stop-color="#53d9ba"/><stop offset=".5" stop-color="#19b29b"/><stop offset=".51" stop-color="#008673"/><stop offset="1" stop-color="#01665e"/></linearGradient>
+ <linearGradient id="top" x2="1" y2="1"><stop stop-color="white"/><stop offset=".56" stop-color="#d1fff0"/><stop offset="1" stop-color="#62e1c0"/></linearGradient>
+ <linearGradient id="sky" x2=".65" y2="1"><stop stop-color="#fcffff"/><stop offset=".65" stop-color="#f0fffb"/><stop offset="1" stop-color="#acf1e0"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#169d94"/><stop offset="1" stop-color="#034647"/></linearGradient>
+ <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+ <pattern id="mesh" width="60" height="30" patternUnits="userSpaceOnUse"><path d="m0 0 60 30m0-30L0 30" stroke="#37ad93" stroke-width=".7" opacity=".24" fill="none"/></pattern>
+ <g id="slab">
+ <path d="M-94 0v15q0 5 6 8l78 39q10 5 20 0l78-39q6-3 6-8V0" fill="url(#side)"/>
+ <path d="M-88-7-10-46Q0-51 10-46L88-7Q100 0 88 7L10 46Q0 51-10 46L-88 7Q-100 0-88-7Z" fill="url(#top)" stroke="#eefffb" stroke-width="1.4"/>
+ <path d="m20 45 40-20" stroke="#004c44" stroke-width="4" stroke-linecap="round"/><path d="m20 45 16-8" stroke="#67ffda" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#e2fff7"><circle cx="-73" cy="23" r="2"/><circle cx="-65" cy="27" r="2"/><circle cx="-57" cy="31" r="2"/></g>
+ </g>
+ <path id="puff" d="M-47 41C-80 41-82-6-54-10C-50-51 5-62 20-21C39-32 58-16 55 1C83 5 80 41 56 41Z"/>
+ <g id="cube"><path d="m0 0 18-9 18 9-18 9Z" fill="#ecfffa" stroke="#7de2c6"/><path d="m0 0 18 9v20L0 20Z" fill="#71e6c8"/><path d="m36 0-18 9v20l18-9Z" fill="#18b59b"/></g>
+</defs>
+<path fill="url(#mesh)" d="M0 0h500v280H0z"/>
+<g stroke="#43bda1" fill="none" stroke-width="1.5"><path d="m0 222 98-49 68 34 98-49 120 60 131-66M201 124l-65-32L26 147M334 143l54-27 112 56M200 180l-110 55-90-45"/><path d="m136 130-110 55M320 173l126 63M274 211l-140 70M328 91l149-74" stroke-dasharray="4 5"/></g>
+<g fill="#07b391" stroke="white" stroke-width="2"><circle cx="98" cy="173" r="5"/><circle cx="136" cy="92" r="5"/><circle cx="385" cy="218" r="5"/><circle cx="90" cy="235" r="4"/><circle cx="426" cy="42" r="4"/></g>
+<ellipse cx="265" cy="219" rx="100" ry="29" fill="#099078" opacity=".27" filter="url(#blur)"/>
+<use href="#slab" x="264" y="175"/><use href="#slab" x="264" y="150"/><use href="#slab" x="264" y="125"/>
+<ellipse cx="266" cy="129" rx="64" ry="16" fill="#04836e" opacity=".28" filter="url(#blur)"/>
+<g transform="translate(255 83) skewY(-10)"><use href="#puff" x="13" y="8" fill="#28bda6"/><use href="#puff" x="7" y="4" fill="#6fdec7"/><use href="#puff" fill="url(#sky)" stroke="white" stroke-width="2"/>
+<path d="m-18-6-14 13 14 13M16-6 30 7 16 20M6-12-7 25" stroke="#009478" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+<g transform="translate(95 103) skewY(23)"><rect x="-4" y="3" width="83" height="61" rx="7" fill="#62d3b7"/><rect width="83" height="61" rx="7" fill="url(#glass)" stroke="#ecfffa"/><g fill="#9bffe3"><circle cx="10" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="24" cy="9" r="2"/></g><path d="m17 24 11 9-11 9m19 0h17" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></g>
+<use href="#cube" x="378" y="92"/><use href="#cube" transform="translate(402 174) scale(.7)"/><use href="#cube" transform="translate(166 215) scale(.68)"/>
+</svg>
+
+</section>
+<div class="columns">
+<section class="route"><h2 data-icon="route">消费与导出</h2><div id="steps"></div></section>
+<section class="quick"><h2 data-icon="terminal">后台管理与过滤</h2><div id="commands"></div></section>
+</div>
+</template>
+<dialog id="picker" aria-label="查找文档"><div class="query"><span data-icon="search"></span><input type="search" placeholder="搜索文档、配置项或命令" aria-label="全文搜索" autocomplete="off"><button data-icon="close" aria-label="关闭"></button></div>
+<div id="results"></div></dialog>
+<dialog id="zoom" aria-label="图片预览"><button data-icon="close" aria-label="关闭预览"></button><img alt="分布式任务调度示意图"></dialog>
+<div id="status" role="status"></div>
+</body></html>

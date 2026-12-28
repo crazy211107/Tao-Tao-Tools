@@ -1,0 +1,119 @@
+<h3 id="s14">消费消息并输出到文件</h3>
+<p>在 <code>kemp_denv</code> 容器的 Shell 中，把 <code>YOUR_TOPIC</code> 换成实际主题名，注意大小写。以下示例按 JSON 解码。先确认当前目录可写，若要从宿主机取文件，请切换到已挂载的共享目录。</p>
+<pre><code>pwd</code></pre>
+<p><strong>先在终端预览 3 条。</strong> <code>-e</code> 从当前仍保留的最早消息开始，<code>-j</code> 按 JSON 解码，<code>-c 3</code> 表示收到 3 条后退出。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 3</code></pre>
+<p><strong>覆盖写入（&gt;）。</strong> 从最早可读位置消费 100 条，输出到当前目录的 <code>messages.log</code>。文件不存在时会创建。</p>
+<blockquote>注意，Shell 在启动命令之前就会清空同名文件，即使主题写错或连接失败也可能丢失原内容。要保留旧记录，请换文件名或使用追加写入。</blockquote>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 100 &gt; ./messages.log</code></pre>
+<p><strong>追加写入（&gt;&gt;）。</strong> 保留已有内容，只把这次启动后新到的 20 条消息写到文件末尾。<code>-n</code> 决定从哪里读，<code>&gt;&gt;</code> 决定怎样写文件。反复用 <code>-e</code> 追加可能产生重复记录。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -n -j -c 20 &gt;&gt; ./messages.log</code></pre>
+<p>消息不足指定条数时，命令可能继续等待。按 <code>Ctrl+C</code> 可提前停止。重定向只保存标准输出，错误信息通常仍显示在终端。即使使用 <code>-j</code>，输出也可能带时间、分区、偏移量和消息键，不能直接当作标准 JSON 文件。</p>
+
+<h3 id="s15">持续追加新消息并实时查看</h3>
+<p>在第一个终端运行下面的命令。不设 <code>-c</code> 会持续等待新消息。对 Python 版工具，<code>PYTHONUNBUFFERED=1</code> 可减少重定向时的输出缓冲。</p>
+<pre><code>PYTHONUNBUFFERED=1 kemp_kafka consume YOUR_TOPIC -n -j &gt;&gt; ./messages.log</code></pre>
+<p>在第二个终端进入同一容器的同一目录，查看最后 20 行并跟踪新输出。</p>
+<pre><code>tail -n 20 -f ./messages.log</code></pre>
+<p>在第二个终端按 <code>Ctrl+C</code> 只会停止查看。采集结束后，回到第一个终端按 <code>Ctrl+C</code> 停止消费，避免日志持续占用磁盘。文件一直为空时，先确认主题是否有新消息、两个终端是否指向同一文件。</p>
+
+<h3 id="s16">指定时间范围导出消息</h3>
+<p>例如排查 7 月 27 日 15:00 至 15:22 的消息。将 <code>YOUR_TOPIC</code> 换成实际主题名，日期时间按 <code>月/日-时:分</code> 填写。导出前用 <code>date</code> 核对容器时间和时区，用本机帮助确认参数及时间边界。</p>
+<pre><code>date
+kemp_kafka consume -h</code></pre>
+<p><strong>所有分区。</strong> 以下命令会覆盖同名文件。时间范围用于选择 Kafka 消息，业务报文中的时间字段可能不同。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -j --from 7/27-15:00 --to 7/27-15:22 &gt; ./topic-0727-1500-1522.log</code></pre>
+<p><strong>只导出分区 2 的同一时间段。</strong> 分区从 0 编号，请先确认该主题存在分区 2。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -p 2 -j --from 7/27-15:00 --to 7/27-15:22 &gt; ./p2-0727-1500-1522.log</code></pre>
+<p>如果文件为空，检查日期、时区、分区和消息保留期限。若当前版本到达末尾仍在等待，可按 <code>Ctrl+C</code> 停止，核对末条时间后再判断导出是否完整。</p>
+
+<h3 id="s17">指定分区和 Offset 导出消息</h3>
+<p><strong>从分区 2 最早可读的位置取 100 条。</strong> 若只关心启动后的新消息，把 <code>-e</code> 换为 <code>-n</code>。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -p 2 -e -j -c 100 &gt; ./p2-first100.log</code></pre>
+<p><strong>从分区 2 的 Offset 12345 开始取 50 条。</strong> 例如日志里的 <code>[3:2:12345]</code> 依次是序号、分区和 Offset。定位这条消息时，用 <code>-p 2 -o 12345</code>，不要再指定 <code>-e</code>、<code>-n</code> 或时间起点。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -p 2 -o 12345 -j -c 50 &gt; ./p2-offset12345.log</code></pre>
+<p>Offset 只在同一主题的同一分区内有意义。<code>-c 50</code> 限制消息条数，不能保证最后一条的 Offset 是 12394。消息可能过期或被压缩清理，条数不足时可能继续等待。检查文件首尾的实际位置。</p>
+<pre><code>head -n 1 ./p2-offset12345.log
+tail -n 1 ./p2-offset12345.log</code></pre>
+
+<h3 id="s18">后台持续消费，关闭终端后继续运行</h3>
+<p>以下步骤适用于有 <code>nohup</code> 的 Linux Bash 环境。在可写目录中执行，记下 <code>pwd</code> 打印的绝对路径。每次采集使用一个新目录，以免覆盖其他任务的 PID 和日志。若 <code>capture-01</code> 已存在，命令会停止，请统一替换为新目录名。</p>
+<pre><code>pwd
+mkdir -m 700 ./capture-01 &amp;&amp; (
+  nohup env PYTHONUNBUFFERED=1 kemp_kafka consume YOUR_TOPIC -n -j &lt;/dev/null &gt;&gt; ./capture-01/messages.log 2&gt;&gt; ./capture-01/errors.log &amp;
+  echo "$!" &gt; ./capture-01/consumer.pid
+)</code></pre>
+<p><code>-n</code> 只接收启动后的新消息，不加 <code>-c</code> 持续等待。只跟踪分区 2 时把 <code>-n -j</code> 改为 <code>-p 2 -n -j</code>。<code>nohup</code> 忽略终端挂断信号，<code>&amp;</code> 让命令在后台运行，<code>$!</code> 保存刚启动的后台进程号。标准输入与终端断开，消息和错误分别追加到两个文件。</p>
+<blockquote>关闭终端前先确认进程仍在运行。若退出 kemp_denv 会销毁容器，或系统在注销时清理进程，nohup 也无法继续。它不负责重启恢复。长期采集请使用常驻服务并配置日志轮转，避免写满磁盘。</blockquote>
+
+<h3 id="s19">重新登录、查看日志与停止后台消费</h3>
+<p><strong>第一步，核对进程。</strong> 使用相同账号进入原来的运行环境，切回刚才记录的目录。检查 PID、启动时间、主题名和命令行。仅有 PID 文件不能证明任务还在运行。</p>
+<pre><code>pid=$(cat ./capture-01/consumer.pid)
+ps -ww -p "$pid" -o pid,user,lstart,args
+tail -n 20 ./capture-01/errors.log</code></pre>
+<p><strong>第二步，跟踪消息。</strong> 没有新消息时文件可能为空。按 <code>Ctrl+C</code> 只会退出查看，后台采集仍在继续。</p>
+<pre><code>tail -n 20 -f ./capture-01/messages.log</code></pre>
+<p><strong>第三步，确认是自己的采集任务后再停止。</strong> 下面的 Bash 命令会重新读取 PID，并核对该进程的标准输出是否仍指向本次日志，匹配后才发送 <code>TERM</code>。不要按进程名批量停止，也不要直接使用旧 PID。</p>
+<pre><code>if read -r pid &lt; ./capture-01/consumer.pid &amp;&amp;
+   [[ $pid =~ ^[1-9][0-9]*$ &amp;&amp; $pid != 1 &amp;&amp; /proc/$pid/fd/1 -ef ./capture-01/messages.log ]]; then
+  kill -TERM "$pid"
+else
+  echo "未发送停止信号，请核对 PID、日志路径和进程权限"
+fi</code></pre>
+<p><strong>第四步，等几秒再确认。</strong> 在同一环境中再次检查。若只剩表头且没有报错，原 PID 已不在进程列表中。若仍有记录，查看命令、进程状态和错误日志，确认是否仍在退出或 PID 已复用。保留日志，下一次采集使用新目录。</p>
+<pre><code>ps -ww -p "$(cat ./capture-01/consumer.pid)" -o pid,stat,lstart,args
+tail -n 10 ./capture-01/errors.log</code></pre>
+
+<h3 id="s20">按关键字过滤消息并写入文件</h3>
+<p>先把 <code>YOUR_TOPIC</code> 换成主题名，用 <code>kemp_kafka consume YOUR_TOPIC -e -j -c 3</code> 确认输出格式。以下示例假设一行是一条消息，过滤发生在客户端，Kafka 仍会向消费者发送未命中的消息。</p>
+<p><strong>只保留包含指定值的行。</strong> 从最早可读位置取 1000 条，在整行中查找字面量 <code>DEV.001</code>，匹配结果覆盖写入文件。<code>-F</code> 将点号等字符当作普通文本，区分大小写。需要忽略大小写时用 <code>-Fi</code>。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 1000 | grep -F -- 'DEV.001' &gt; ./keyword.log</code></pre>
+<p><strong>多个关键字。</strong> 任意一个出现就保存，用多个 <code>-e</code>。要同时包含两个关键字，串联两次过滤。下例分别演示两种方式。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 1000 | grep -F -e 'ERROR' -e 'WARN' &gt; ./either.log</code></pre>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 1000 | grep -F -- 'DEV.001' | grep -F -- 'ERROR' &gt; ./both.log</code></pre>
+<blockquote><code>-c 1000</code> 限制消费条数，不保证命中 1000 条。没有命中时文件可能为空。<code>&gt;</code> 会先清空旧文件，保留原内容请改用 <code>&gt;&gt;</code>。不要把错误输出合并到消息流中。</blockquote>
+
+<h3 id="s21">按字段名或字段值过滤</h3>
+<p>例如只保留包含 <code>deviceId</code> 字段的消息，或只保留 <code>status</code> 为字符串 <code>ERROR</code> 的消息。下面的正则表达式兼容 JSON 双引号和工具常见的单引号输出，也允许冒号前后有空格。</p>
+<p><strong>字段存在。</strong> 只匹配带引号且后面紧跟冒号的键，避免把 <code>oldDeviceId</code> 或单独的文本值当成字段名。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 1000 | grep -E -- "['\"]deviceId['\"][[:space:]]*:" &gt; ./has-device.log</code></pre>
+<p><strong>指定字段和字符串值。</strong> 匹配 <code>"status": "ERROR"</code> 或 <code>'status': 'ERROR'</code>，排除 <code>ERROR_OLD</code>。把 <code>status</code>、<code>ERROR</code> 替换成实际字段和值。含正则特殊字符的值需转义。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -e -j -c 1000 | grep -E -- "['\"]status['\"][[:space:]]*:[[:space:]]*['\"]ERROR['\"]" &gt; ./status-error.log</code></pre>
+<p><strong>指定数值。</strong> 仅匹配数字 <code>200</code>，排除 <code>2000</code>、<code>200.5</code> 和字符串 <code>"200"</code>。</p>
+<pre><code>kemp_kafka consume YOUR_TOPIC -p 2 -o 12345 -j -c 500 | grep -E -- "['\"]code['\"][[:space:]]*:[[:space:]]*200[[:space:]]*[,}]" &gt; ./code-200.log</code></pre>
+<p>上述命令保存匹配的原始整行，可能包含时间、分区、Offset 和消息键。文本匹配可能命中嵌套对象或字符串内容，不能判断字段所在层级。多行消息不能直接按行筛选。</p>
+<p><strong>严格按 JSON 字段筛选。</strong> 仅当已确认输入文件每行都是独立的标准 JSON 对象，并安装了 jq 时使用。以下筛选顶层 status 为 ERROR 且包含 deviceId 的对象。带日志前缀、单引号字典或多行报文不能直接套用。</p>
+<pre><code>jq -c 'select(type == "object") | select(has("deviceId") and .status == "ERROR")' ./messages.jsonl &gt; ./matched.jsonl</code></pre>
+
+<h3 id="s22">后台持续过滤消息，关闭终端后继续写入</h3>
+<p>使用 Linux Bash、nohup 和支持 <code>--line-buffered</code> 的 GNU grep。把 <code>YOUR_TOPIC</code> 替换为主题名，记下当前目录。以下只消费启动后的新消息，仅把状态为 ERROR 的行追加到 <code>matched.log</code>。每次采集使用新目录，避免覆盖其他任务。</p>
+<pre><code>pwd
+mkdir -m 700 ./filter-01 &amp;&amp; (
+  rule="['\"]status['\"][[:space:]]*:[[:space:]]*['\"]ERROR['\"]"
+  nohup bash -c '
+    set -o pipefail
+    {
+      echo "$BASHPID" &gt; ./filter-01/consumer.pid
+      exec env PYTHONUNBUFFERED=1 kemp_kafka consume "$1" -n -j
+    } | grep --line-buffered -E -- "$2"
+  ' _ YOUR_TOPIC "$rule" &lt;/dev/null &gt;&gt; ./filter-01/matched.log 2&gt;&gt; ./filter-01/errors.log &amp;
+)</code></pre>
+<p>只按普通关键字过滤时，将第一行规则改成 <code>rule='DEV.001'</code>，同时把 <code>grep --line-buffered -E</code> 改为 <code>grep --line-buffered -F</code>。按字段存在过滤时用 <code>rule="['\"]deviceId['\"][[:space:]]*:"</code> 并保留 <code>-E</code>。</p>
+<p><code>nohup</code> 包住整条管道。<code>PYTHONUNBUFFERED=1</code> 和 <code>--line-buffered</code> 分别减少消费端、过滤端的输出延迟。管道左侧用 <code>BASHPID</code> 记录实际消费进程号，再用 <code>exec</code> 替换为消费命令。不要把管道末端的 grep 或外层 Shell 当成消费进程。</p>
+<p><strong>检查和跟踪。</strong> 关闭终端前先核对命令和错误日志。重新登录后，回到相同容器和目录。没有新的匹配行时日志不增长。按 <code>Ctrl+C</code> 只退出 tail。容器销毁、主机重启或注销清理进程时任务也会结束。</p>
+<pre><code>ps -ww -p "$(cat ./filter-01/consumer.pid)" -o pid,user,lstart,args
+tail -n 20 ./filter-01/errors.log
+tail -n 20 -f ./filter-01/matched.log</code></pre>
+
+<h3 id="s23">停止后台过滤任务并确认退出</h3>
+<p>先核对上一步的 PID、账号、启动时间和主题。此处消费进程的标准输出接到管道，因此核对标准错误对应的 <code>errors.log</code>，不要套用未过滤示例中的标准输出检查。确认后向消费者发送 TERM，写端关闭后 grep 会读完剩余内容并退出。</p>
+<pre><code>if read -r pid &lt; ./filter-01/consumer.pid &amp;&amp;
+   [[ $pid =~ ^[1-9][0-9]*$ &amp;&amp; $pid != 1 &amp;&amp; /proc/$pid/fd/2 -ef ./filter-01/errors.log ]] &amp;&amp;
+   ps -ww -p "$pid" -o args= | grep -Fq -- 'kemp_kafka consume '; then
+  kill -TERM "$pid"
+else
+  echo "未发送信号，请重新核对消费进程和日志路径"
+fi</code></pre>
+<p>等几秒后再次查看。若只剩表头且无报错，原 PID 已不在列表中。若仍显示进程，请核对其状态，不要批量终止其他消费者。持续运行时注意磁盘空间并按需轮转日志。</p>
+<pre><code>ps -ww -p "$(cat ./filter-01/consumer.pid)" -o pid,stat,lstart,args
+tail -n 10 ./filter-01/errors.log</code></pre>

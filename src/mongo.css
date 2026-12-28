@@ -1,0 +1,407 @@
+.mgApp {
+  --forest: #126456;
+  --sprout: #b9f2cf;
+  --wash: color-mix(in srgb, #1fa775 11%, var(--card));
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dark .mgApp {
+  --forest: #91e9c3;
+}
+.mgApp svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.mgApp
+  :is(.mgHead, .mgLine, .mgStrip, .mgHead strong, .mgStrip span, .mgLine span, .mgLine label, .mgSearch, button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mgApp :is(.mgHead, .mgLine, .mgStrip) {
+  flex-wrap: wrap;
+}
+.mgApp .mgHead {
+  justify-content: space-between;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.mgApp :is(.mgSide, .mgWork, .mgModal, .mgForm, .mgStrip) button,
+.mgApp .mgLine select {
+  display: inline-flex;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  background: var(--card);
+  font-size: 13px;
+  border-radius: 10px;
+  transition:
+    background 0.16s,
+    transform 0.14s;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 36px;
+}
+.mgApp button:not(:disabled):hover,
+.mgApp button[aria-pressed='true'] {
+  color: var(--forest);
+  background: var(--wash);
+  border-color: var(--forest);
+}
+.mgApp button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.mgApp button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mgApp button.mgPrimary {
+  color: white;
+  background: #137058;
+  border-color: #137058;
+  font-weight: 650;
+}
+.mgApp .mgPrimary:hover:not(:disabled) {
+  background: #0e5744;
+  color: white;
+}
+.mgStrip {
+  background: linear-gradient(106deg, #102f30, #11473e);
+  color: #e2fff2;
+  gap: 17px !important;
+  padding: 14px 20px;
+  border-radius: 15px;
+  margin-bottom: 16px;
+  min-height: 58px;
+  overflow-wrap: anywhere;
+}
+.mgStrip span:first-child {
+  font-weight: bold;
+}
+.mgStrip span:nth-child(2) {
+  color: #a9d9ca;
+}
+.mgStrip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8ef2b4;
+}
+.mgApp .mgStrip button {
+  background: #ffffff12;
+  border-color: #ffffff35;
+  color: white;
+}
+.mgApp .mgStrip button[aria-pressed='true'] {
+  color: #ffdaab;
+  background: #6d301e;
+}
+.mgLayout {
+  display: grid;
+  grid-template-columns: clamp(232px, 22vw, 326px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.mgLayout > *,
+.mgModal {
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-width: 0;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 20px #122b3510;
+  color: var(--ink);
+  backdrop-filter: blur(24px);
+}
+.mgSide {
+  overflow: hidden;
+}
+.mgArt {
+  position: relative;
+  background: linear-gradient(125deg, #0b3532, #206356);
+  margin: -20px -20px 24px;
+  color: white;
+}
+.mgArt svg {
+  display: block;
+  width: 100%;
+  height: 144px;
+}
+.mgArt div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px 14px;
+  color: var(--sprout);
+  font-size: 12px;
+}
+.mgArt b {
+  font-size: 19px;
+  color: white;
+}
+.mgApp .mgForm {
+  padding: clamp(20px, 3vw, 42px);
+}
+.mgApp h3 {
+  font-size: 21px;
+  margin: 0;
+}
+.mgApp fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.mgApp p,
+.mgProfile small,
+.mgApp small {
+  color: var(--soft);
+}
+.mgApp p {
+  margin: 10px 0 22px;
+}
+.mgApp .field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 6px 0 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  height: auto;
+}
+.mgApp input {
+  accent-color: #17815e;
+}
+.mgApp .field:focus-visible,
+.mgApp button:focus-visible,
+.mgGrid tr:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
+.mgFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+.mgApp .mgForm .mgLine {
+  gap: 15px;
+  margin: 4px 0 20px;
+}
+.mgApp .mgActions {
+  justify-content: flex-end;
+  margin-top: 20px !important;
+  margin-bottom: 0 !important;
+}
+.mgProfile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.mgApp .mgProfile button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+.mgProfile span,
+.mgProfile small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.mgAlert,
+.mgOK {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 12px 14px;
+  margin: 8px 0 15px;
+  border-radius: 10px;
+}
+.mgOK {
+  color: var(--forest);
+  background: var(--wash);
+}
+.mgApp .mgAlert {
+  background: #ffe7ce;
+  color: #8b391b;
+}
+.mgSearch {
+  background: var(--hover);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.mgSearch input {
+  width: 100%;
+  background: none;
+  min-width: 0;
+  outline: 0;
+  color: inherit;
+  border: none;
+}
+.mgSearch:focus-within {
+  box-shadow: 0 0 0 2px var(--forest);
+}
+.mgList {
+  max-height: 54vh;
+  overflow: auto;
+  margin-top: 10px;
+}
+.mgApp .mgList button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  margin-bottom: 3px;
+}
+.mgList svg:last-child {
+  margin-left: auto;
+}
+.mgEmpty {
+  text-align: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 340px;
+}
+.mgEmpty > svg {
+  width: 54px;
+  height: 54px;
+  color: var(--forest);
+  margin-bottom: 15px;
+}
+.mgEmpty .mgLine {
+  justify-content: center;
+}
+.mgApp textarea.field,
+.mgJson,
+.mgGrid,
+.mgModal pre {
+  font:
+    13px/1.7 Consolas,
+    monospace;
+  tab-size: 2;
+  resize: vertical;
+}
+.mgApp textarea.field {
+  background: var(--hover);
+}
+.mgLine label select {
+  max-width: 120px !important;
+}
+.mgResultBar {
+  border-top: 1px solid var(--line);
+  padding: 15px 0 10px;
+  margin-top: 18px;
+}
+.mgGrid,
+.mgJson,
+.mgModal pre {
+  overflow: auto;
+  max-height: 45vh;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--hover);
+}
+.mgGrid table {
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+}
+.mgGrid th,
+.mgGrid td {
+  padding: 8px 13px;
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid var(--line);
+}
+.mgGrid th {
+  position: sticky;
+  top: 0;
+  color: var(--forest);
+  background: var(--wash);
+  backdrop-filter: blur(15px);
+}
+.mgGrid tr {
+  cursor: pointer;
+}
+.mgGrid tbody tr:is(:hover, [aria-selected='true']) {
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--forest);
+}
+.mgJson,
+.mgModal pre {
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mgPager,
+.mgDetail summary {
+  padding: 12px 0;
+}
+.mgDetail summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.mgModal {
+  width: min(550px, 94vw);
+  margin: auto;
+  max-height: 90vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.mgModal::backdrop {
+  background: #0b231e88;
+  backdrop-filter: blur(4px);
+}
+@media (max-width: 830px) {
+  .mgLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .mgArt {
+    display: none;
+  }
+  .mgLayout > * {
+    padding: 15px;
+  }
+  .mgList {
+    max-height: 180px;
+  }
+  .mgApp .mgSetup .mgSide {
+    order: 2;
+  }
+  .mgApp .mgForm .mgLine {
+    gap: 8px;
+  }
+  .mgApp .mgActions button {
+    flex: 1 0 40%;
+  }
+  .mgApp .mgStrip {
+    padding: 13px;
+  }
+}
+@media (max-width: 580px) {
+  .mgFields {
+    grid-template-columns: 1fr;
+  }
+  .mgApp .mgBar .space,
+  .mgApp .mgResultBar .space {
+    display: none;
+  }
+  .mgApp .mgBar button,
+  .mgApp .mgResultBar button {
+    padding: 6px 9px;
+  }
+}

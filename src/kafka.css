@@ -1,0 +1,1448 @@
+.kafka .detailTitle svg {
+  width: 18px;
+}
+.kafka .detailTitle .secondary {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 730px) {
+  .kafka .detailTitle .secondary {
+    width: auto;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .kafka .detailTitle h2 {
+    font-size: 16px;
+  }
+}
+.kafka .cluster,
+.kafka .kt,
+.kgroup,
+.ktabs,
+.topics label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kafka .cluster,
+.kerror {
+  margin: 12px 0 18px;
+  border-radius: 12px;
+  padding: 15px 18px;
+  overflow-wrap: anywhere;
+}
+.kafka .cluster {
+  color: var(--green);
+  background: var(--tint);
+  flex-wrap: wrap;
+}
+.kafka .cluster em {
+  font-size: 12px;
+  font-style: normal;
+  background: var(--card);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.kerror {
+  color: var(--red);
+  background: var(--card);
+}
+.kgrid {
+  display: grid;
+  grid-template-columns: minmax(195px, 22%) 1fr;
+  gap: 18px;
+}
+.kgrid section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+.kt {
+  height: 64px;
+  padding: 0 20px;
+  font-weight: 650;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.kt b {
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: 60px;
+}
+.kt .secondary {
+  flex: none;
+  font-size: 13px;
+}
+.kgrid svg {
+  width: 17px;
+}
+.topics label,
+.kgrid p,
+.kgroup {
+  margin: 17px 20px;
+  color: var(--soft);
+}
+.topics label {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.topics label:focus-within {
+  border-color: var(--pop);
+}
+.topics input {
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+.topicList {
+  max-height: 58vh;
+  overflow: auto;
+  padding: 0 12px 14px;
+}
+.topicList button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.topicList button:hover {
+  background: var(--hover);
+}
+.topicList button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--green);
+  font-weight: 600;
+}
+.kgroup select {
+  max-width: 60%;
+  color: var(--ink);
+}
+.kstats {
+  display: flex;
+  gap: 10px;
+  margin: 0 20px 20px;
+}
+.kstats div {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  font-size: 13px;
+  border-radius: 10px;
+  color: var(--soft);
+  background: var(--bg);
+}
+.kstats b {
+  display: block;
+  margin-top: 6px;
+  font-size: 23px;
+  font-weight: 650;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.kstats div:nth-child(2) b,
+.ktabs button[aria-pressed='true'] {
+  color: var(--green);
+}
+.ktabs {
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ktabs button {
+  color: var(--soft);
+  padding: 12px;
+  border-bottom: 2px solid transparent;
+}
+.ktabs button[aria-pressed='true'] {
+  border-color: var(--pop);
+}
+.ktable {
+  overflow: auto;
+  max-height: 48vh;
+}
+.ktable table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 13px;
+}
+.ktable td,
+.ktable th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ktable th {
+  color: var(--soft);
+  font-weight: 500;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+}
+.ktable td i {
+  display: block;
+  background: var(--pop);
+  height: 3px;
+  margin-top: 4px;
+}
+.kgrid p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 950px) {
+  .kgrid {
+    grid-template-columns: 100%;
+  }
+  .topicList {
+    display: flex;
+    overflow: auto;
+    max-height: 130px;
+  }
+  .topicList button {
+    width: auto;
+    flex: none;
+  }
+  .kstats div {
+    padding: 8px;
+    font-size: 11px;
+  }
+  .kafka .detailTitle .secondary {
+    width: auto;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .kstats,
+  .kgroup,
+  .topics label {
+    margin: 12px;
+  }
+  .kt {
+    height: 55px;
+    padding: 0 12px;
+  }
+  .kafka .cluster {
+    padding: 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .ktabs {
+    padding: 0 8px;
+  }
+}
+
+.connection,
+.profile,
+.pickProfile,
+.mTools,
+.mTools label,
+.mPager,
+.mFormat,
+.mMeta,
+.mInfo,
+.mRange,
+.messages fieldset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.connection > select {
+  max-width: min(24vw, 260px);
+}
+.profile {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pickProfile {
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.pickProfile span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.pickProfile em {
+  font-size: 12px;
+  color: var(--green);
+  font-style: normal;
+}
+.pickProfile small {
+  display: block;
+  color: var(--soft);
+  margin-top: 6px;
+}
+.connections p {
+  margin: 14px 0;
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.7;
+}
+.newConn {
+  margin: 18px 0 0;
+  width: 100%;
+}
+.connections label,
+.mRange label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.connections label {
+  margin-top: 14px;
+}
+.connections label.tls {
+  display: flex;
+  align-items: center;
+}
+.connections input:not([type='checkbox']),
+.mRange input,
+.mTools label {
+  border: 1px solid var(--line);
+  background: var(--card);
+  height: 37px;
+  border-radius: 8px;
+  padding: 0 11px;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+}
+.connections select {
+  color: var(--ink);
+}
+.messages {
+  padding: 18px;
+}
+.messages fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.messages select,
+.messages button {
+  font-size: 13px;
+}
+.messages fieldset button {
+  margin-left: auto;
+}
+.mRange {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.mRange label {
+  flex: 1;
+  min-width: min(100%, 195px);
+}
+.mInfo {
+  justify-content: space-between;
+  margin: 12px 0 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--soft);
+}
+.mTools {
+  margin: 10px 0;
+}
+.mTools label {
+  max-width: 320px;
+  color: var(--soft);
+  flex: 1;
+}
+.mTools input {
+  outline: none;
+  border: none;
+  background: none;
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+}
+.mTools label:focus-within {
+  border-color: var(--pop);
+}
+.mSplit {
+  display: grid;
+  grid-template-columns: minmax(195px, 32%) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  height: clamp(350px, 44vh, 640px);
+  overflow: hidden;
+}
+.mList,
+.mCode {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.mList button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.mList small,
+.mList span,
+.mMeta span,
+.mMeta small {
+  color: var(--soft);
+  font-size: 12px;
+}
+.mList span,
+.mMeta span {
+  grid-column: 1/-1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mList b {
+  overflow-wrap: anywhere;
+}
+.mList button:hover,
+.mFormat button:hover {
+  background: var(--hover);
+}
+.mList button[aria-pressed='true'],
+.mFormat button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--green);
+}
+.mList button[aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--green);
+}
+.mSplit .mDetail {
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.mMeta {
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  background: var(--bg);
+}
+.mMeta span {
+  width: 100%;
+  white-space: pre-wrap;
+  max-height: 60px;
+  overflow: auto;
+}
+.mFormat {
+  border-block: 1px solid var(--line);
+  padding: 8px 10px;
+  gap: 4px;
+}
+.mFormat button {
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+.mCode {
+  padding: 13px 12px;
+  flex: 1;
+  min-height: 0;
+}
+.mCode .code pre {
+  margin: 0;
+  font:
+    13px/1.75 Consolas,
+    monospace;
+}
+.mHint {
+  padding: 10px 15px 0;
+  color: var(--soft);
+}
+.mPager {
+  justify-content: center;
+  padding-top: 15px;
+  gap: 25px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.mPager button:not(:disabled),
+.mTools button {
+  color: var(--green);
+}
+@media (max-width: 730px) {
+  .kafka .detailTitle {
+    flex-wrap: wrap;
+  }
+  .connection {
+    gap: 5px;
+  }
+  .connection > select {
+    font-size: 12px;
+    padding: 0 4px;
+    height: 34px;
+  }
+  .connection .secondary span {
+    display: none;
+  }
+  .ktabs {
+    gap: 3px;
+  }
+  .ktabs button {
+    padding: 11px 7px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .messages {
+    padding: 12px;
+  }
+  .messages fieldset > *:not(.mRange) {
+    flex: 1 0 40%;
+    min-width: 0;
+    padding: 0 6px;
+  }
+  .mSplit {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .mList {
+    max-height: 175px;
+  }
+  .mSplit .mDetail {
+    border: 0;
+    border-top: 1px solid var(--line);
+    height: 370px;
+  }
+  .mList button {
+    padding: 10px 12px;
+  }
+  .mMeta {
+    gap: 5px;
+  }
+  .mFormat {
+    padding: 6px;
+  }
+}
+/* Radio receiver: topic navigation, partition meters and a message inspector. */
+.app.inside .radio {
+  --console: #262928;
+  --signal: #fe733e;
+  --ok: #147957;
+  --kgap: 16px;
+  --codefont: 'DM Sans Variable', 'Noto Sans SC Variable', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.app.dark .radio {
+  --console: #101313;
+  --ok: #7bdac2;
+}
+.app.inside .radio .detailTitle {
+  min-height: 53px;
+  margin-bottom: 14px;
+}
+.app.inside .radio .detailTitle h2 {
+  font-size: 24px;
+}
+.app .radio .detailTitle .instrument {
+  width: 59px;
+}
+.app .radio .cluster {
+  border-radius: 12px;
+  background: var(--console);
+  color: #f9faf6;
+  gap: 17px;
+  margin: 0 0 14px;
+  padding: 10px 15px;
+  min-height: 54px;
+  font-size: 13px;
+}
+.radio .cluster strong {
+  font-size: 15px;
+  max-width: 32%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radio .cluster small {
+  font-size: 12px;
+  color: #b8c3bf;
+}
+.radio .cluster > span,
+.radio .facts,
+.radio .facts span,
+.radio .members,
+.radio .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.radio .cluster svg {
+  width: 16px;
+  height: 16px;
+}
+.radio .signal {
+  font-size: 12px;
+  padding: 6px 10px;
+  color: #ffad85;
+  background: #51372a;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.radio .signal.online {
+  color: #9beab7;
+  background: #224839;
+}
+.radio .cluster .facts {
+  color: #c6cbc8;
+  gap: 15px;
+}
+.radio .facts:before {
+  content: '';
+  width: 1px;
+  height: 15px;
+  background: #ffffff36;
+}
+.radio .cluster button {
+  border-radius: 7px;
+  background: #ffffff13;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.radio .cluster button:hover {
+  background: #ffffff26;
+}
+.radio .kerror,
+.radio .reading,
+.connections .kerror {
+  padding: 11px 15px;
+  margin: 0 0 12px;
+  background: var(--tint);
+  color: var(--green);
+  font-size: 13px;
+  border-radius: 10px;
+}
+.radio .reading {
+  background: var(--hover);
+  color: var(--soft);
+}
+.radio .kgrid {
+  grid-template-columns: minmax(232px, 21%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.radio.compact .topics {
+  display: none;
+}
+.radio.compact .kgrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.radio .kt {
+  height: 54px;
+  padding-inline: var(--kgap);
+  font-size: 15px;
+}
+.radio .kt b {
+  font: 740 18px/1.3 var(--codefont);
+  letter-spacing: -0.025em;
+  max-height: 49px;
+}
+.radio .kt .secondary {
+  height: 31px;
+  font-size: 12px;
+  padding-inline: 10px;
+  border-radius: 8px;
+}
+.radio .kt small {
+  font-size: 12px;
+  padding: 3px 7px;
+  background: var(--hover);
+  border-radius: 6px;
+}
+.radio .ktabs {
+  gap: 22px;
+  padding-inline: var(--kgap);
+}
+.radio .ktabs button {
+  font-size: 14px;
+  padding: 12px 3px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.radio .ktabs button[aria-pressed='true'] {
+  font-weight: 670;
+}
+.radio .ktabs button:hover,
+.radio .kt > button:hover {
+  color: var(--green);
+}
+.radio .kgrid svg {
+  height: 16px;
+  width: 16px;
+}
+.radio .topics label,
+.radio .groupPick label,
+.radio .kfilters label,
+.radio .mTools label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--soft);
+}
+.radio .topics label {
+  margin: 13px;
+}
+.radio .internals {
+  padding: 0 15px 12px;
+  font-size: 12px;
+  color: var(--green);
+}
+.radio .topics input,
+.radio .groupPick input,
+.radio .kfilters input {
+  background: transparent;
+  outline: none;
+  width: 100%;
+  border: 0;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.radio .kgrid label:focus-within {
+  border-color: var(--hot);
+}
+.radio .topicList {
+  max-height: clamp(320px, calc(100dvh - 368px), 860px);
+  padding: 0 9px 12px;
+  scrollbar-width: thin;
+}
+.radio .topicList button {
+  padding: 11px 10px;
+  gap: 9px;
+  line-height: 1.4;
+  margin: 0 0 2px;
+  font: 550 14px/1.4 var(--codefont);
+}
+.radio .topicList button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.radio .topicList button svg {
+  color: var(--soft);
+}
+.radio .topicList button[aria-pressed='true'] {
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--hot);
+}
+.radio .topicList button[aria-pressed='true'] svg {
+  color: var(--green);
+}
+.radio .kgroup {
+  margin: var(--kgap);
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink);
+}
+.radio .groupPick {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: min(100%, 315px);
+}
+.radio .groupPick label {
+  flex: 1;
+  max-width: 205px;
+}
+.radio .groupPick select {
+  flex: 1.5;
+  min-width: 0;
+  height: 34px;
+  font-size: 13px;
+  max-width: min(68%, 350px);
+}
+.radio .members,
+.radio .state {
+  font-size: 12px;
+  color: var(--ok);
+  font-weight: 550;
+}
+.radio .members:before,
+.radio .state:before {
+  content: '';
+  height: 6px;
+  width: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.radio .state.issue {
+  color: var(--green);
+}
+.radio .meters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(195px, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin: 0 var(--kgap);
+  overflow: hidden;
+  background: var(--face);
+}
+.radio .readouts {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+}
+.radio .readouts div {
+  padding: 6px clamp(9px, 1.3vw, 22px);
+  flex: 1;
+  min-width: 0;
+}
+.radio .readouts div + div {
+  border-left: 1px solid var(--line);
+}
+.radio .readouts span,
+.radio .spectrum span {
+  font-size: 12px;
+  color: var(--soft);
+}
+.radio .readouts b {
+  font: 750 clamp(18px, 1.8vw, 31px) / 1.15 var(--codefont);
+  display: block;
+  letter-spacing: -0.035em;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.radio .readouts b small {
+  font-size: 15px;
+  color: var(--soft);
+}
+.radio .readouts div:nth-child(3) b {
+  color: var(--green);
+}
+.spectrum {
+  background:
+    radial-gradient(#ffffff10 1px, transparent 1px) 0 0 / 6px 6px,
+    var(--console);
+  padding: 11px 18px 8px;
+  color: white;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.spectrum > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.radio .spectrum span {
+  color: #eeefed;
+}
+.radio .spectrum small {
+  font-size: 11px;
+  color: #ced4d1;
+  overflow-wrap: anywhere;
+}
+.spectrum .bars {
+  height: 64px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: 5px;
+}
+.spectrum .bars button {
+  height: 100%;
+  position: relative;
+  flex: 1;
+  min-width: 25px;
+  padding: 7px 0 18px;
+  align-items: end;
+  max-width: 70px;
+}
+.spectrum .bars button:hover {
+  background: #ffffff19;
+}
+.spectrum .bars i {
+  display: block;
+  width: 63%;
+  max-width: 38px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(to top, #8bccc0 0 4px, transparent 4px 5px);
+}
+.spectrum .bars i[data-level='unknown'] {
+  background: #868e8a;
+}
+.spectrum .bars i[data-level='peak'] {
+  background: repeating-linear-gradient(to top, var(--signal) 0 4px, transparent 4px 5px);
+}
+.radio .bars span {
+  position: absolute;
+  bottom: 0;
+  font-size: 10px;
+  color: #ccd4d1;
+}
+.kfilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 13px var(--kgap);
+  color: var(--soft);
+  font-size: 13px;
+}
+.radio .kfilters label {
+  width: 115px;
+}
+.kfilters button,
+.kshortcuts button,
+.messages .follow {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.kfilters button:hover,
+.kfilters button[aria-pressed='true'],
+.radio .kshortcuts button:hover,
+.radio .follow[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--tint);
+  border-color: transparent;
+}
+.kfilters small {
+  font-size: 12px;
+}
+.radio .ktable {
+  max-height: clamp(270px, calc(100dvh - 595px), 72vh);
+  scrollbar-width: thin;
+}
+.radio .ktable th,
+.radio .ktable td {
+  padding: 10px 14px;
+}
+.radio .ktable th {
+  z-index: 1;
+  font-size: 12px;
+}
+.radio .ktable th button {
+  gap: 3px;
+}
+.radio .ktable th svg,
+.radio .ktable .link svg {
+  width: 13px;
+  height: 13px;
+}
+.radio .ktable th:not([aria-sort='none']) button,
+.radio .ktable th button:hover {
+  color: var(--green);
+}
+.radio .ktable td {
+  font: 550 13px var(--codefont);
+  font-variant-numeric: tabular-nums;
+}
+.radio .ktable .link {
+  font-size: 13px;
+  gap: 4px;
+  padding: 0;
+}
+.radio .ktable .link:hover {
+  text-decoration: underline;
+}
+.radio .kgrid p {
+  margin: 13px var(--kgap);
+}
+.radio .brokerTable {
+  max-height: 62vh;
+}
+.radio .messages {
+  padding: var(--kgap);
+}
+.radio .messages fieldset {
+  min-width: 0;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--case);
+  border: 1px solid var(--line);
+}
+.radio .messages fieldset > select,
+.radio .mTools select {
+  height: 34px;
+  font-size: 13px;
+  padding-inline: 10px;
+}
+.radio .messages fieldset > .primary {
+  height: 35px;
+}
+.radio .messages .follow + .primary {
+  margin: 0;
+}
+.radio .mRange {
+  align-items: end;
+  padding-top: 7px;
+}
+.radio .mRange input {
+  max-width: 100%;
+  height: 35px;
+}
+.radio .mRange label {
+  min-width: min(100%, 225px);
+}
+.radio .kshortcuts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.radio .kshortcuts button {
+  font-size: 12px;
+  margin: 0;
+  background: var(--card);
+  height: 35px;
+}
+.radio .mInfo {
+  gap: 10px 16px;
+  margin: 11px 0 16px;
+}
+.radio .mInfo small {
+  font-size: 12px;
+}
+.radio .mTools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.radio .mTools label {
+  width: min(44%, 380px);
+}
+.radio .mTools small {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.radio .mTools button {
+  white-space: nowrap;
+}
+.radio .mSplit {
+  height: clamp(345px, calc(100dvh - 600px), 670px);
+  grid-template-columns: minmax(210px, 29%) minmax(0, 1fr);
+}
+.radio .mList button {
+  padding: 12px 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.radio .mList button b {
+  word-break: break-all;
+}
+.radio .mSplit.wide {
+  display: block;
+  height: 63vh;
+}
+.radio .mSplit.wide .mList {
+  display: none;
+}
+.radio .mSplit.wide .mDetail {
+  height: 100%;
+}
+.radio .mDetail {
+  min-width: 0;
+  min-height: 0;
+}
+.radio .mMeta {
+  padding: 11px 15px;
+  gap: 5px 10px;
+}
+.radio .mMeta span {
+  max-height: 43px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.radio .mFormat {
+  padding: 6px;
+  flex-wrap: wrap;
+}
+.radio .mFormat button {
+  padding: 6px 8px;
+}
+.radio .mCode {
+  background: var(--face);
+}
+.radio .mCode .hljs-string {
+  color: var(--ok);
+}
+.radio .mCode .hljs-attr {
+  color: var(--code);
+}
+.radio .mPager {
+  padding-top: 11px;
+}
+.radio .connections {
+  width: min(94vw, 570px);
+}
+.radio .connections section {
+  padding: 24px;
+}
+.radio .connections h2 {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.radio .connections .line {
+  flex-wrap: wrap;
+}
+.radio .connections form .line {
+  gap: 8px;
+  margin-bottom: 0;
+}
+.radio .connections .wireMode {
+  color: var(--green);
+  font: 650 12px var(--codefont);
+  padding-top: 8px;
+}
+.radio .connections .plainRisk {
+  background: var(--tint);
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 10px;
+  color: var(--green);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.radio .connections .plainRisk label {
+  font-weight: 650;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  margin-top: 9px;
+}
+.radio .connection > select {
+  font-size: 13px;
+}
+.radio .connections .tls {
+  margin-top: 12px;
+}
+.radio .profile {
+  padding: 12px 3px;
+}
+.radio .pickProfile > svg:first-child {
+  color: var(--green);
+}
+.radio .pickProfile:hover {
+  color: var(--green);
+}
+.radio .spinning {
+  animation: kspin 1.2s infinite linear;
+}
+@keyframes kspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1110px) {
+  .radio .meters {
+    grid-template-columns: 1fr;
+  }
+  .radio .spectrum .bars {
+    height: 54px;
+  }
+  .radio .spectrum {
+    padding: 10px 16px;
+  }
+  .radio .messages fieldset {
+    gap: 7px;
+  }
+  .radio .messages fieldset button {
+    padding-inline: 8px;
+  }
+  .radio .kgrid {
+    gap: 10px;
+  }
+}
+@media (max-width: 950px) {
+  .radio .kgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .radio .topicList {
+    display: flex;
+    max-height: 115px;
+  }
+  .radio .topicList button {
+    max-width: 220px;
+  }
+  .radio .topics .kt {
+    height: 45px;
+  }
+  .radio .topics label {
+    margin-block: 8px;
+  }
+  .app .radio .cluster {
+    gap: 9px;
+  }
+  .radio .kgrid .topics .internals {
+    padding-bottom: 8px;
+  }
+}
+@media (max-width: 730px) {
+  .app.inside .radio {
+    --kgap: 12px;
+  }
+  .app.inside .radio .detailTitle {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .app.inside .radio .detailTitle h2 {
+    font-size: 17px;
+  }
+  .app.inside .radio .kgrid .kt {
+    padding: 0 12px;
+    height: 46px;
+  }
+  .radio .kt b {
+    font-size: 15px;
+  }
+  .radio .kt .secondary span,
+  .radio .cluster .facts,
+  .app .radio .detailTitle .instrument {
+    display: none;
+  }
+  .radio .kgrid .ktabs {
+    padding-inline: 10px;
+    gap: 11px;
+    overflow: auto;
+  }
+  .radio .ktabs button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .radio .ktabs button svg {
+    width: 14px;
+  }
+  .app .radio .cluster {
+    padding: 8px 10px;
+    gap: 6px;
+    min-height: 43px;
+    font-size: 12px;
+  }
+  .radio .cluster strong {
+    max-width: 34%;
+    font-size: 12px;
+  }
+  .radio .cluster button {
+    padding: 6px 8px;
+  }
+  .radio .cluster .signal {
+    padding: 5px;
+  }
+  .radio .kgroup {
+    gap: 9px;
+  }
+  .radio .groupPick {
+    flex-basis: 100%;
+  }
+  .radio .readouts b {
+    font-size: 18px;
+  }
+  .radio .readouts div {
+    padding: 0 8px;
+  }
+  .radio .readouts span {
+    font-size: 11px;
+  }
+  .radio .kfilters {
+    gap: 5px;
+  }
+  .radio .kfilters small {
+    font-size: 10px;
+  }
+  .radio .kfilters label {
+    width: 92px;
+  }
+  .radio .mTools {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .radio .messages fieldset {
+    padding: 8px;
+  }
+  .radio .mRange label {
+    min-width: 100%;
+  }
+  .radio .mTools label {
+    flex: 1;
+    min-width: 52%;
+  }
+  .radio .mTools .space {
+    display: none;
+  }
+  .radio .mTools small {
+    margin-right: auto;
+  }
+  .radio .mSplit {
+    height: auto;
+  }
+  .radio .mList {
+    max-height: 150px;
+  }
+  .radio .mSplit .mDetail {
+    height: 390px;
+  }
+  .radio .mFormat {
+    gap: 2px;
+  }
+  .radio .mFormat button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .radio .mPager {
+    gap: 15px;
+  }
+  .radio .connections section {
+    padding: 16px;
+  }
+  .radio .connection > select {
+    max-width: 24vw;
+  }
+  .radio .mPager button {
+    font-size: 12px;
+  }
+  .radio .messages fieldset .primary {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  .radio .ktabs button svg {
+    display: none;
+  }
+  .radio .messages .kshortcuts button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .radio .connection > select {
+    max-width: 20vw;
+  }
+  .radio .kfilters small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio .spinning {
+    animation: none;
+  }
+}
+.radio .kstart {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2.3fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+.radio .kstart > .kprofiles,
+.radio .kstart > .connections {
+  width: auto;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(18px, 2vw, 32px);
+}
+.radio .kstart h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  margin: 0;
+}
+.radio .kstart h2 {
+  margin: 0 0 6px;
+}
+.radio .kstart .kprofiles p {
+  color: var(--soft);
+  line-height: 1.8;
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+.radio .kfields {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.radio .kinputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  align-items: end;
+}
+.radio .kinputs .tls {
+  min-height: 37px;
+}
+.radio .kinputs select {
+  width: 100%;
+  height: 37px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: var(--card);
+}
+.radio .kstart .connections .plainRisk {
+  color: var(--ink);
+  padding: 14px 16px;
+}
+.radio .kstart .plainRisk strong {
+  color: var(--green);
+}
+.radio .kstart .connections .line {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+.radio .kstart .connections .line button {
+  flex-shrink: 0;
+}
+.radio .kstart .newConn {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px dashed var(--line);
+  box-shadow: none;
+}
+.radio .kstart .newConn:hover {
+  color: var(--green);
+  background: var(--tint);
+}
+.radio .kstart .connections p svg {
+  vertical-align: middle;
+}
+@media (max-width: 800px) {
+  .radio .kstart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .radio .kstart > .kprofiles {
+    order: 2;
+  }
+}
+@media (max-width: 580px) {
+  .radio .kinputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .radio .kstart .connections .line .space {
+    display: none;
+  }
+  .radio .kstart .connections .line button {
+    flex: 1 0 auto;
+  }
+  .radio .kstart .connections .line button.primary {
+    width: 100%;
+  }
+  .radio .ksetup .cluster strong {
+    font-size: 12px;
+  }
+}

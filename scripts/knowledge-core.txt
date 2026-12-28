@@ -1,0 +1,31 @@
+大模型|大模型为什么越聊越占显存？|生成时，模型通常把历史词元的键和值保存在 KV 缓存里，避免重复计算。上下文越长，缓存通常就越大。|https://huggingface.co/docs/transformers/en/cache_explanation
+Java|为什么重写 equals 也要重写 hashCode？|两个对象只要按 equals 判断相等，哈希值就必须相同。否则，HashMap 可能会在错误的桶里查找键。|https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()
+C++|为什么 vector 扩容后原来的指针可能失效？|当新容量超过已有存储空间时，vector 会重新分配内存。指向原来元素的指针、引用和迭代器都会失效。|https://en.cppreference.com/w/cpp/container/vector/reserve
+Linux|为什么删了文件，磁盘空间却没有释放？|文件名被移除后，已经打开文件的进程仍能访问它。最后一个硬链接和最后一个打开的引用都消失后，文件占用的空间才会释放。|https://man7.org/linux/man-pages/man2/unlink.2.html
+Docker|容器和虚拟机有什么区别？|虚拟机通常运行自己的内核。Linux 容器共享宿主机的内核，利用命名空间隔离进程视图，用控制组限制资源。|https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+计算机硬件|为什么连续访问数组通常更快？|处理器缓存通常以缓存行为单位装入数据。读到一个元素时，相邻元素可能已经一起进入了缓存，后续访问就能少等几次内存。|https://www.kernel.org/doc/html/latest/kernel-hacking/false-sharing.html
+操作系统|线程和进程分别共享什么？|一个进程里的线程共享代码、全局变量和打开的文件，但各自拥有栈和寄存器状态。所以一个线程的局部变量通常独立于其他线程。|https://man7.org/linux/man-pages/man7/pthreads.7.html
+大模型|为什么输入一句话，词元数可能比字数多？|分词器会把文本切成模型词表里的单元。一个单元可能是整个词、词的一部分，甚至只是一个字节，具体取决于词表和分词算法。|https://huggingface.co/docs/transformers/tokenizer_summary
+Java|volatile 能让计数器自增变成原子操作吗？|不能。自增包含读取、加一和写回，两个线程仍可能读到同一个旧值。共享计数器可以使用 AtomicInteger 的 incrementAndGet。|https://docs.oracle.com/javase/tutorial/essential/concurrency/atomicvars.html
+C++|RAII 为什么能防止异常路径上的资源泄漏？|把资源交给对象管理后，析构函数负责释放它。异常引发栈展开时，已经构造完成的局部对象会按构造顺序的逆序析构。|https://en.cppreference.com/w/cpp/language/raii
+Docker|镜像和容器的写入有什么关系？|镜像层是只读的。运行容器时会叠加可写层，修改默认保存在这个容器里。要跨容器保留数据，可以使用卷。|https://docs.docker.com/engine/storage/drivers/
+Linux|为什么不同进程里会出现相同的文件描述符？|文件描述符是进程描述符表里的索引。同一个数字出现在两个进程里，既可能指向同一个打开的文件，也可能指向完全不同的资源。|https://man7.org/linux/man-pages/man2/open.2.html
+大模型|检索增强生成怎样使用外部文档？|系统先检索与问题相关的文档片段，再把片段连同问题交给模型。更新知识时可以只更新检索库，无须重新训练模型。|https://arxiv.org/abs/2005.11401
+计算机硬件|多个核心为什么会争用不同的变量？|两个变量可能落在同一条缓存行内。不同核心反复修改它们时，缓存一致性协议会让整条缓存行来回失效，这叫伪共享。|https://www.kernel.org/doc/html/latest/kernel-hacking/false-sharing.html
+系统软件|动态链接器在程序启动时做什么？|动态链接器查找程序依赖的共享库，将它们装入进程地址空间，并完成必要的符号解析与重定位，随后把控制权交给程序。|https://man7.org/linux/man-pages/man8/ld.so.8.html
+计算机网络|为什么 TCP 建立连接需要三次握手？|双方都要发送初始序列号，并确认对方的序列号。服务端把发送和确认合在一次回复里，于是四个动作只需三次传输。|https://www.rfc-editor.org/rfc/rfc9293#section-3.5
+数据库|为什么索引能加快查询？|索引像书的目录，能够帮数据库直接定位符合条件的记录。若查询要读取大部分数据，顺序扫描有时反而更快。|https://www.postgresql.org/docs/current/indexes-intro.html
+计算机网络|浏览器收到 304 后做什么？|304 响应没有消息正文。浏览器用响应头更新已有缓存的元数据，再复用本地保存的内容。|https://www.rfc-editor.org/rfc/rfc9111#section-4.3.4
+数据库|Kafka 的 Offset 在哪里唯一？|Offset 表示消息在一个分区中的位置。不同分区可以有相同的 Offset，定位消息还需要指定主题和分区。|https://kafka.apache.org/documentation/#intro_concepts_and_terms
+数据库|MongoDB 的 _id 有什么用？|普通集合中的文档需要一个唯一的 _id。插入文档时如果没有提供这个字段，驱动通常会生成一个 ObjectId。|https://www.mongodb.com/docs/manual/core/document/#the-id-field
+计算机网络|缓存的 TTL 到期后会发生什么？|DNS 的 TTL 限制记录可在缓存里保留的时间。到期后，解析器通常需要重新查询才能继续使用该记录。|https://www.rfc-editor.org/rfc/rfc1035#section-3.2.1
+编程基础|为什么 0.1 加 0.2 不一定等于 0.3？|许多十进制小数在二进制里是无限循环小数。浮点数只能保留有限位，运算结果就可能和写下的十进制值略有差异。|https://docs.python.org/zh-cn/3/tutorial/floatingpoint.html
+数据库|SQL 中的 NULL 为什么不能直接用等号判断？|NULL 表示未知。它和任何值用普通等号比较，结果都是未知，包括与另一个 NULL 比较。判断空值要用 IS NULL。|https://www.postgresql.org/docs/current/functions-comparison.html
+编程基础|一个汉字总是占三个字节吗？|字符占用的字节数取决于编码和码点。UTF-8 中常用汉字通常是三个字节，部分生僻汉字需要四个字节。|https://www.rfc-editor.org/rfc/rfc3629#section-3
+计算机网络|HTTP 的幂等是什么意思？|同一个请求执行多次，预期的服务器状态与执行一次相同。每次响应的状态码和内容仍然可以不同。|https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2
+编程基础|Base64 为什么会让文件变大？|每 3 字节共 24 位，Base64 把它分成 4 组，每组 6 位对应一个字符。大文件编码后体积通常增加约三分之一。|https://www.rfc-editor.org/rfc/rfc4648#section-4
+数据库|为什么分页时最好指定排序？|SQL 没有 ORDER BY 时不保证返回顺序。分页想得到稳定的结果，排序字段还应能唯一确定行的先后。|https://www.postgresql.org/docs/current/queries-limit.html
+编程基础|二分查找为什么需要有序数据？|二分查找把目标与中间元素比较。只有当数据按比较规则排列时，才能根据结果排除一半的搜索范围。|https://docs.python.org/zh-cn/3/library/bisect.html
+数据库|Kafka 同一组里的消费者怎样分工？|在通常的消费组模式中，同一时刻一个分区只交给组内一个消费者。消费者数量多于分区时，就会有成员暂时空闲。|https://kafka.apache.org/documentation/#intro_consumers
+计算机网络|IPv6 地址里的双冒号代表什么？|双冒号把连续的全零字段压缩在一起。一个 IPv6 地址内最多只能用一次，才能确定省略了多少组零。|https://www.rfc-editor.org/rfc/rfc4291#section-2.2
+编程基础|为什么 JSON 对象的键名最好不要重复？|不同解析器对同名键的处理不同。有的保留最后一个值，有的报错，也有的保留全部，跨系统传递时容易丢失信息。|https://www.rfc-editor.org/rfc/rfc8259#section-4

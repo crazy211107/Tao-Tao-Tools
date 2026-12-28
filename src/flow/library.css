@@ -1,0 +1,150 @@
+.shelfTop,
+.shelfFind,
+.pieceActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shelfTop {
+  flex-wrap: wrap;
+  margin: 20px 0 26px;
+}
+.shelfTop h1 {
+  font-size: 32px;
+}
+.shelfTop p,
+.piece small {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 6px;
+}
+.shelf .empty a {
+  margin-top: 20px;
+}
+.shelfFind {
+  background: var(--card);
+  width: min(100%, 360px);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.shelfFind input {
+  background: none;
+  border: none;
+  color: inherit;
+  min-width: 0;
+}
+.pieces {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
+}
+.piece {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--card);
+  transition: transform 0.2s;
+}
+.piece:hover {
+  transform: translateY(-3px);
+}
+.openWork {
+  display: grid;
+  gap: 5px;
+}
+.openWork div {
+  display: grid;
+  place-items: center;
+  height: 236px;
+  overflow: hidden;
+  background: var(--hover);
+  padding: 14px;
+  margin-bottom: 9px;
+}
+.openWork pre {
+  font: 13px/1.5 monospace;
+  white-space: pre-wrap;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+.openWork img {
+  max-width: 100%;
+  max-height: 205px;
+  object-fit: contain;
+  box-shadow: 0 4px 14px #0002;
+}
+.openWork b,
+.openWork small {
+  padding: 0 18px;
+  overflow-wrap: anywhere;
+}
+.openWork b {
+  font-size: 18px;
+}
+.pieceActions {
+  margin: 12px;
+  gap: 3px;
+}
+.pieceActions svg {
+  width: 16px;
+}
+.pieceActions .link {
+  font-size: 13px;
+}
+.shelf .empty p {
+  margin-top: 12px;
+}
+@media (max-width: 610px) {
+  .shelfTop > div:first-child {
+    width: 100%;
+  }
+  .shelfTop .space {
+    display: none;
+  }
+  .shelfTop {
+    margin-top: 4px;
+  }
+}
+
+.openWork .siteCover,
+.openWork .swatchCover {
+  display: flex;
+  background: #19191d;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+.siteCover img {
+  width: 46%;
+}
+.siteCover b {
+  max-width: 49%;
+  max-height: 200px;
+  overflow: hidden;
+}
+.swatchCover i {
+  flex: 1;
+  height: 90%;
+}
+.openWork .codeCover {
+  background: #24292e;
+  color: #f9d39b;
+  align-items: start;
+  justify-items: start;
+  gap: 15px;
+  padding: 20px;
+}
+.openWork .codeCover span {
+  font: 600 12px monospace;
+  letter-spacing: 2px;
+  color: #a5dacf;
+}
+.openWork .codeCover pre {
+  line-height: 1.75;
+  color: #d3e7e6;
+}

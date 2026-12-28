@@ -1,0 +1,1219 @@
+/* The sky reads as a page background. Only the masthead floats above the illustration. */
+@font-face {
+  font-family: TTBrush;
+  src: url(./sky/lettering.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  font-family: 'DM Sans Variable', 'Noto Sans SC Variable', 'Microsoft YaHei', sans-serif;
+}
+.app {
+  --hot: #2163eb;
+  --green: #194fbf;
+  --pop: #3477ec;
+  --bg: #f9fbfe;
+  --card: #fff;
+  --ink: #152947;
+  --soft: #617089;
+  --line: #dee6f0;
+  --hover: #f0f5fb;
+  --tint: #e5efff;
+  --side: 0px;
+  --bar: 76px;
+  --wrap: min(86vw, 1440px);
+  --ease: cubic-bezier(0.2, 0.76, 0.24, 1);
+  --sky: #69b2fb;
+  --cloud: #f9fbfe;
+  --soft-shadow: 0 10px 26px -16px #263f6933, 0 3px 7px #21345108;
+  --paper: color-mix(in srgb, var(--card) 87%, transparent);
+  --script: 'Caveat', cursive;
+}
+.app.dark {
+  --hot: #72abff;
+  --green: #96c0ff;
+  --pop: #80aef4;
+  --bg: #0c172e;
+  --card: #152442;
+  --ink: #eff6ff;
+  --line: #2b3b59;
+  --soft: #aebfdb;
+  --hover: #203152;
+  --tint: #223e6c;
+  --sky: #051439;
+  --cloud: #0c172e;
+  --soft-shadow: 0 12px 38px -19px #0008;
+}
+.app .body {
+  margin: 0;
+}
+.app button,
+.app a {
+  transition-timing-function: var(--ease);
+}
+.app svg.lucide {
+  stroke-width: 1.75;
+}
+.app .masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--bar);
+  padding: 0 max(4vw, calc((100vw - 1640px) / 2));
+  background: transparent;
+  position: relative;
+  z-index: 7;
+  border: none;
+}
+.wordmark,
+.headActions,
+.atlasNav,
+.quickFind,
+.menuBase,
+.newFlow,
+.inkBtn,
+.categoryLine {
+  display: flex;
+  align-items: center;
+}
+.wordmark {
+  font-size: clamp(22px, 1.95vw, 31px);
+  letter-spacing: -1.3px;
+  white-space: nowrap;
+  color: var(--ink);
+  line-height: 1;
+}
+.wordmark strong {
+  font-weight: 930;
+}
+.wordmark img {
+  width: 1.5em;
+  margin-right: 8px;
+  transform: rotate(4deg);
+  transition: transform 0.37s var(--ease);
+}
+.wordmark:hover img {
+  transform: translate(3px, -4px) rotate(-6deg);
+}
+.wordmark em {
+  font: 600 1.08em/0.9 var(--script);
+  margin-left: 6px;
+  letter-spacing: -1.4px;
+  color: #174fc0;
+  transform: rotate(-7deg);
+}
+.dark .wordmark em {
+  color: var(--green);
+}
+.atlasNav {
+  gap: clamp(22px, 2.8vw, 48px);
+}
+.atlasNav > button {
+  position: relative;
+  font-weight: 560;
+  font-size: 15px;
+  white-space: nowrap;
+  height: 40px;
+  gap: 4px;
+}
+.atlasNav > button[aria-current='page'] {
+  font-weight: 770;
+}
+.atlasNav > button:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 15%;
+  width: 70%;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--hot);
+  transform: scaleX(0) rotate(-3deg);
+  transition: transform 0.3s var(--ease);
+}
+.atlasNav > button[aria-current='page']:after {
+  transform: scaleX(1) rotate(-3deg);
+}
+.atlasNav .chev {
+  width: 15px;
+  transition: transform 0.3s var(--ease);
+}
+.toolTrigger[data-state='open'] .chev {
+  transform: rotate(180deg);
+}
+.headActions {
+  gap: 7px;
+}
+.app .headActions .icon,
+.app .menuBase .icon {
+  border-radius: 50%;
+}
+.headActions .icon:hover {
+  background: var(--paper);
+}
+.headActions .icon svg {
+  width: 19px;
+}
+.quickFind {
+  width: clamp(180px, 15.2vw, 258px);
+  gap: 7px;
+  height: 38px;
+  padding: 0 8px 0 13px;
+  margin-right: 6px;
+  border-radius: 50px;
+  background: var(--paper);
+  color: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.skyHome:not(.dark) .quickFind {
+  background: #ffffff8a;
+  box-shadow: inset 0 0 0 1px #ffffff80;
+  color: #344d6b;
+}
+.quickFind input {
+  border: 0;
+  outline: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 13px;
+  color: inherit;
+}
+.quickFind input::placeholder {
+  color: inherit;
+}
+.quickFind > svg {
+  width: 16px;
+}
+.quickFind kbd {
+  background: var(--paper);
+  border: 0;
+  box-shadow: none;
+  font: 600 11px 'DM Sans Variable';
+  white-space: nowrap;
+}
+.app .quickFind:focus-within {
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--pop);
+}
+.phoneFind,
+.openMenu,
+.mobileNav {
+  display: none;
+}
+.flightMenu {
+  background: var(--card);
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  color: var(--ink);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 62px #1a39652e,
+    0 2px 5px #14325b14,
+    inset 0 0 0 1px var(--line);
+  width: min(382px, 92vw);
+  padding: 12px;
+  animation: unfold 0.22s var(--ease);
+}
+.flightMenu .nav {
+  height: 42px;
+  font-size: 13px;
+  gap: 8px;
+  padding: 0 11px;
+  margin-bottom: 0;
+}
+.flightMenu svg {
+  width: 17px;
+  height: 17px;
+}
+.flightMenu .nav small {
+  font: 500 12px 'DM Sans Variable';
+}
+.navRows,
+.mobileNav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+.navRows {
+  display: grid;
+}
+.flightMenu :is(.mobileNav, .navRows) .nav {
+  justify-content: center;
+  padding: 0 2px;
+}
+.groupRows {
+  padding: 8px 0;
+  border-block: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 7px 0;
+}
+.menuBase {
+  padding-left: 10px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.localLight {
+  background: #009874;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #00b98a15;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+.app:not(.inside) main {
+  width: var(--wrap);
+  max-width: none;
+  padding: 10px 0 90px;
+}
+.app.skyHome main {
+  padding-top: 0;
+}
+.skyHome .body {
+  position: relative;
+  isolation: isolate;
+}
+.launch {
+  min-height: clamp(360px, 33.33vw, 720px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skyScene {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--bar) + clamp(360px, 33.33vw, 720px));
+  overflow: hidden;
+  background: var(--sky);
+}
+.skyScene > div {
+  position: absolute;
+  inset: calc(var(--bar) - 10px) 0 0;
+  background: center center/100% 100% no-repeat;
+  transition: opacity 0.62s var(--ease);
+  mask-image: linear-gradient(transparent, black 6%, black 88%, transparent);
+}
+.skyScene .daySky {
+  background-image: url('./sky/day.webp');
+}
+.skyScene .nightSky {
+  background-image: url('./sky/night.webp');
+  opacity: 0;
+}
+.dark .daySky {
+  opacity: 0;
+}
+.dark .nightSky {
+  opacity: 1;
+}
+.skyScene:before,
+.skyScene:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.skyScene:before {
+  background: linear-gradient(transparent 37%, var(--bg) 98%);
+}
+.skyScene:after {
+  background:
+    linear-gradient(180deg, #eaf7ffd9, transparent 30%), linear-gradient(100deg, #eff8ff94, transparent 60%);
+}
+.dark .skyScene:after {
+  background: linear-gradient(90deg, #06173a61, transparent 66%);
+}
+.intro {
+  width: min(49%, 690px);
+  padding-bottom: 2vw;
+  position: relative;
+  animation: rise 0.68s var(--ease);
+}
+.intro h1 {
+  font:
+    400 clamp(52px, 5.14vw, 90px) / 1.22 TTBrush,
+    'Noto Sans SC Variable',
+    sans-serif;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  margin-left: -0.025em;
+  color: #122f56;
+  position: relative;
+}
+.dark .intro h1 {
+  color: #f7fcff;
+}
+.intro h1 span {
+  position: relative;
+  display: inline-block;
+  color: #135adb;
+  transform: rotate(-3deg);
+  margin-left: 0.07em;
+}
+.dark .intro h1 span {
+  color: #95d1ff;
+}
+.swoosh {
+  position: absolute;
+  left: 1%;
+  bottom: -11%;
+  width: 98%;
+  height: auto;
+  fill: none;
+  stroke: #ff8939;
+  stroke-linecap: round;
+  stroke-width: 4;
+  stroke-dasharray: 700;
+  animation: sketch 1.25s 0.15s var(--ease) backwards;
+}
+.intro p {
+  font-size: clamp(14px, 1.2vw, 20px);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  color: #344f70;
+  line-height: 1.75;
+  margin: 1.4em 0 1.6em;
+}
+.dark .intro p {
+  color: #dfebff;
+}
+.ideaField {
+  display: flex;
+  align-items: center;
+  background: #fffffff5;
+  border: 1px solid #ffffffd0;
+  border-radius: 999px;
+  padding: 8px 8px 8px 24px;
+  gap: 12px;
+  box-shadow:
+    0 8px 32px #3c639c1a,
+    0 2px 6px #3258840c,
+    inset 0 0 0 3px #f6faff;
+  transition: box-shadow 0.3s;
+}
+.dark .ideaField {
+  background: #122950f5;
+  border-color: #a4cfff40;
+  box-shadow:
+    0 12px 28px #06172d55,
+    inset 0 0 0 3px #ffffff05;
+}
+.app .ideaField:focus-within {
+  box-shadow:
+    0 8px 36px #3057b533,
+    0 0 0 3px #458cf473;
+}
+.quill {
+  color: var(--hot);
+  width: 22px;
+  height: 22px;
+}
+.ideaField input {
+  background: none;
+  outline: none;
+  border: 0;
+  font-size: 15px;
+  color: var(--ink);
+  min-width: 0;
+  flex: 1;
+}
+.ideaField input::placeholder {
+  color: var(--soft);
+}
+.inkBtn,
+.app .primary {
+  color: #fff;
+  background: #235fda;
+  border: 0;
+  justify-content: center;
+  padding: 0 18px;
+  height: 39px;
+  gap: 8px;
+  border-radius: 999px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.inkBtn:hover,
+.app .primary:hover {
+  background: #144ebd;
+  box-shadow: 0 5px 16px #386ee326;
+}
+.inkBtn svg {
+  width: 17px;
+  height: 17px;
+}
+.ideaField .inkBtn {
+  height: 48px;
+  padding: 0 10px 0 22px;
+  font-size: 15px;
+  background: linear-gradient(160deg, #4181ff, #1954d4);
+  box-shadow:
+    0 3px 8px #1747c32e,
+    inset 0 1px 1px #ffffff50;
+  gap: 14px;
+}
+.ideaField .inkBtn svg {
+  background: #ffffff24;
+  border-radius: 50%;
+  padding: 6px;
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s var(--ease);
+}
+.ideaField .inkBtn:hover svg {
+  transform: rotate(10deg) translate(1px, -2px);
+}
+.quickIdeas {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+  margin: 18px 0 0 8px;
+  color: var(--ink);
+}
+.quickIdeas button {
+  background: #ffffff80;
+  padding: 5px 12px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px #ffffffc2;
+}
+.dark .quickIdeas button {
+  background: #142b5fad;
+  box-shadow: inset 0 0 0 1px #abc7ff42;
+}
+.quickIdeas button:is(:hover, [aria-pressed='true']) {
+  background: var(--card);
+  color: var(--green);
+}
+.printRack {
+  align-self: end;
+  position: relative;
+  margin: 0 -0.5% 2.4vw 0;
+  isolation: isolate;
+  width: 144px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+.sheet {
+  position: absolute;
+  width: 48px;
+  padding: 3px;
+  box-shadow:
+    0 6px 9px #0e2f5a2a,
+    0 0 0 1px #1c3e6514;
+  background: white;
+  rotate: var(--rot);
+  translate: var(--x) 0;
+  transition:
+    translate 0.35s var(--ease),
+    rotate 0.35s var(--ease);
+  animation: rise 0.4s var(--ease);
+}
+.sheet canvas {
+  width: 100%;
+  height: auto;
+}
+.p0 {
+  --x: -108%;
+  --rot: -17deg;
+}
+.p1 {
+  --x: 8%;
+  --rot: 14deg;
+}
+.p2 {
+  --x: -49%;
+  --rot: -2deg;
+}
+.sheet:hover,
+.sheet:focus-visible {
+  z-index: 1;
+  translate: var(--x) -12px;
+  rotate: 0deg;
+}
+.flipPrint {
+  width: 30px;
+  height: 30px;
+  background: var(--paper);
+  border-radius: 50%;
+  position: absolute;
+  right: 0;
+  box-shadow: 0 4px 8px #0001;
+}
+.flipPrint svg {
+  width: 15px;
+}
+.editionName {
+  display: none;
+}
+@keyframes sketch {
+  from {
+    stroke-dashoffset: 700;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+.app .heading {
+  margin: 35px 0 20px;
+  gap: 11px;
+}
+.app .heading h2 {
+  font-size: clamp(21px, 1.65vw, 28px);
+  letter-spacing: -0.045em;
+  font-weight: 780;
+}
+.app .heading .headingIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--hot);
+  stroke-width: 1.95;
+}
+.app .flowHeading {
+  margin-top: 8px;
+  margin-bottom: 29px;
+}
+.scriptNote {
+  color: var(--green);
+  font: 600 24px var(--script);
+  rotate: -6deg;
+  margin-left: 3px;
+}
+.newFlow {
+  gap: 5px;
+  font-weight: 550;
+  margin-right: 9px;
+  color: var(--ink);
+}
+.newFlow svg {
+  width: 17px;
+  height: 17px;
+}
+.newFlow:hover {
+  color: var(--green);
+}
+.flowHeading .icon {
+  background: var(--card);
+  border-radius: 50%;
+  box-shadow:
+    0 3px 10px #36568d0a,
+    inset 0 0 0 1px var(--line);
+}
+.flowHeading .icon:hover {
+  background: var(--tint);
+}
+.workflowDeck {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 32px);
+  margin-bottom: 48px;
+}
+.sampleFlow {
+  display: block;
+  isolation: isolate;
+  position: relative;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow:
+    0 6px 14px #1b365912,
+    0 1px 4px #1e284713,
+    inset 0 0 0 1px #7089aa18;
+  transition:
+    rotate 0.45s var(--ease),
+    translate 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+  rotate: -1.2deg;
+}
+.sampleFlow:nth-child(2) {
+  rotate: 1.25deg;
+  --tape: #bbd6f3ce;
+  --angle: -7deg;
+}
+.sampleFlow:nth-child(3) {
+  rotate: -1deg;
+  --tape: #ffd3cecd;
+  --angle: 4deg;
+}
+.sampleFlow:nth-child(4) {
+  rotate: 1.4deg;
+  --tape: #c7e2c7d9;
+  --angle: -5deg;
+}
+.sampleFlow:before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 36%;
+  width: 27%;
+  height: 20px;
+  z-index: 1;
+  background: repeating-linear-gradient(93deg, #ffffff1e 0 2px, transparent 2px 5px), var(--tape, #fae2aaca);
+  clip-path: polygon(
+    1% 0,
+    100% 0,
+    98% 20%,
+    100% 34%,
+    98% 55%,
+    100% 74%,
+    98% 100%,
+    0 100%,
+    2% 79%,
+    0 72%,
+    2% 50%,
+    0 21%
+  );
+  rotate: var(--angle, -4deg);
+}
+.samplePrint {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.87;
+  overflow: hidden;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+}
+.samplePrint canvas,
+.postArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.7s var(--ease);
+}
+.postArt {
+  background: url('./sky/postcards.webp') left top/202% 202%;
+  transform: scale(1.025);
+}
+.sample-site .postArt {
+  background-position: 100% 0;
+}
+.sample-brand .postArt {
+  background-position: 0 100%;
+}
+.sample-image .postArt {
+  background-position: 100% 100%;
+}
+.samplePrint b {
+  color: white;
+  letter-spacing: -1px;
+  font-size: clamp(20px, 2vw, 36px);
+  text-shadow: 0 4px 10px #0316386e;
+}
+.sampleLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 9px 7px;
+}
+.sampleLabel strong {
+  font-weight: 710;
+  font-size: clamp(15px, 1.16vw, 19px);
+}
+.sampleLabel small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 4px;
+}
+.sampleLabel svg {
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+  transition: transform 0.3s var(--ease);
+}
+.sampleFlow:hover,
+.sampleFlow:focus-visible {
+  rotate: 0deg;
+  translate: 0 -5px;
+  box-shadow:
+    0 16px 27px -13px #16315d38,
+    0 3px 10px #1a254513;
+}
+.sampleFlow:hover .postArt,
+.sampleFlow:hover canvas {
+  transform: scale(1.09);
+}
+.sampleFlow:hover .sampleLabel svg {
+  transform: translate(2px, -3px);
+  color: var(--hot);
+}
+.categoryLine {
+  overflow: auto;
+  gap: 6px;
+  margin: 0 0 18px;
+  scrollbar-width: none;
+}
+.categoryLine button {
+  padding: 9px 17px;
+  white-space: nowrap;
+  font-size: 14px;
+  border-radius: 999px;
+  color: var(--soft);
+}
+.categoryLine button:hover {
+  color: var(--green);
+}
+.categoryLine button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+.toolHeading .count {
+  color: var(--green);
+  background: var(--tint);
+}
+.skyHome .toolHeading {
+  border-top: 1px dashed var(--line);
+  padding-top: 36px;
+}
+.app .catalog.grid {
+  gap: 14px;
+}
+.app article {
+  box-shadow: 0 2px 6px #14254303;
+  border: 0;
+  outline: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: 16px;
+}
+.app article:hover,
+.app article:focus-within {
+  box-shadow: var(--soft-shadow);
+  outline: 1px solid var(--pop);
+}
+.app .grid article a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 21px 31px 21px 17px;
+}
+.app .grid h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.app .grid article p {
+  font-size: 12px;
+  text-wrap: pretty;
+}
+.app .grid .star {
+  top: 7px;
+  right: 5px;
+}
+.grid .glyph {
+  height: 41px;
+  width: 41px;
+}
+.glyph svg {
+  width: 23px;
+  height: 23px;
+}
+.grid .tag {
+  display: none;
+}
+@media (min-width: 1800px) {
+  .printRack {
+    margin-right: -3vw;
+  }
+}
+@media (max-width: 1160px) {
+  .app {
+    --wrap: 90vw;
+    --bar: 70px;
+  }
+  .app .masthead {
+    padding: 0 4vw;
+  }
+  .intro {
+    width: 51%;
+  }
+  .intro h1 {
+    font-size: 5.75vw;
+  }
+  .atlasNav {
+    gap: 22px;
+  }
+  .atlasNav > button {
+    font-size: 14px;
+  }
+  .quickFind {
+    width: 170px;
+    margin: 0;
+  }
+  .ideaField {
+    padding: 6px 6px 6px 17px;
+    gap: 8px;
+  }
+  .ideaField input {
+    font-size: 14px;
+  }
+  .ideaField .inkBtn {
+    height: 43px;
+    font-size: 14px;
+    gap: 6px;
+    padding: 0 7px 0 15px;
+  }
+  .quickIdeas {
+    gap: 6px;
+    font-size: 12px;
+    margin-left: 0;
+  }
+  .quickIdeas button {
+    padding: 5px 10px;
+  }
+  .sampleLabel {
+    padding: 10px 5px 5px;
+  }
+  .sampleLabel small {
+    font-size: 11px;
+  }
+  .sampleFlow {
+    padding: 6px;
+  }
+}
+@media (max-width: 970px) {
+  .app {
+    --wrap: 92vw;
+  }
+  .quickFind,
+  .headActions .settingsBtn {
+    display: none;
+  }
+  .phoneFind {
+    display: inline-flex;
+  }
+  .headActions {
+    gap: 4px;
+  }
+  .skyScene > div {
+    background-size: auto 100%;
+    background-position: 66% center;
+  }
+  .skyScene:after {
+    background: linear-gradient(#eaf7ffc2, transparent 30%), linear-gradient(100deg, #eff8ffc2, transparent 57%);
+  }
+  .intro {
+    width: 52%;
+  }
+  .intro p {
+    font-size: 13px;
+    margin: 16px 0 19px;
+  }
+  .ideaField .quill {
+    width: 16px;
+  }
+  .ideaField input {
+    font-size: 13px;
+  }
+  .quickIdeas button {
+    padding: 5px 7px;
+  }
+  .printRack {
+    scale: 0.86;
+    transform-origin: right bottom;
+  }
+  .sampleLabel svg {
+    display: none;
+  }
+  .app .catalog.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .app .grid article a {
+    padding: 20px 22px 18px 14px;
+    gap: 9px;
+  }
+}
+@media (max-width: 810px) {
+  .atlasNav {
+    gap: 14px;
+  }
+  .app .grid article a {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .sampleLabel strong {
+    font-size: 14px;
+  }
+  .workflowDeck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
+  }
+  .sampleLabel svg {
+    display: block;
+  }
+  .intro {
+    width: 54%;
+  }
+  .intro h1 {
+    font-size: 6.25vw;
+  }
+  .intro p {
+    letter-spacing: 0;
+  }
+  .ideaField .quill {
+    display: none;
+  }
+  .quickIdeas button:last-child {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  .app {
+    --bar: 61px;
+    --wrap: 91vw;
+  }
+  .app .masthead {
+    gap: 4px;
+  }
+  .wordmark {
+    margin-right: auto;
+    font-size: 22px;
+  }
+  .atlasNav {
+    order: 3;
+  }
+  .atlasNav > button:not(.toolTrigger),
+  .toolTrigger .chev,
+  .toolTrigger span,
+  .toolTrigger:after {
+    display: none;
+  }
+  .openMenu {
+    display: block;
+  }
+  .atlasNav .toolTrigger {
+    width: 34px;
+    height: 34px;
+  }
+  .mobileNav {
+    display: grid;
+  }
+  .app .heading {
+    gap: 7px;
+    margin-bottom: 15px;
+  }
+  .app .flowHeading {
+    margin: 10px 0 21px;
+  }
+  .app .heading h2 {
+    font-size: 19px;
+  }
+  .app .heading .headingIcon {
+    width: 20px;
+    height: 20px;
+  }
+  .app .categoryLine button {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .app .catalog.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .app .grid h3 {
+    font-size: 14px;
+  }
+  .app .grid article p {
+    font-size: 12px;
+  }
+  .app .grid .glyph {
+    width: 34px;
+    height: 34px;
+  }
+  .flowHeading .icon {
+    width: 30px;
+    height: 30px;
+  }
+  .newFlow {
+    font-size: 12px;
+    margin-right: 0;
+  }
+  .scriptNote {
+    display: none;
+  }
+  .launch {
+    min-height: 0;
+    display: block;
+    padding-top: 48vw;
+    padding-bottom: 24px;
+  }
+  .skyScene {
+    height: calc(var(--bar) + 77vw);
+    background: var(--sky);
+  }
+  .skyScene > div {
+    inset: calc(var(--bar) - 6px) 0 auto;
+    height: 54vw;
+    background-size: auto 100%;
+    background-position: 90% center;
+    mask-image: linear-gradient(transparent, #000 9%, #000 72%, transparent 100%);
+  }
+  .skyScene:before {
+    background: linear-gradient(transparent 24%, var(--bg) 73%);
+  }
+  .skyScene:after {
+    background: linear-gradient(#d6ecffdd, transparent 25%);
+  }
+  .dark .skyScene:after {
+    background: none;
+  }
+  .intro {
+    padding: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .intro h1 {
+    font-size: clamp(36px, 10.6vw, 61px);
+  }
+  .intro p {
+    font-size: 13px;
+    margin: 15px 0 19px;
+  }
+  .ideaField {
+    padding-left: 15px;
+    text-align: left;
+  }
+  .ideaField input {
+    font-size: 13px;
+  }
+  .ideaField .inkBtn {
+    height: 40px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .ideaField .inkBtn svg {
+    width: 23px;
+    height: 23px;
+    padding: 4px;
+  }
+  .quickIdeas {
+    justify-content: center;
+    margin-top: 13px;
+  }
+  .quickIdeas button {
+    background: var(--tint);
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .quickIdeas button:last-child {
+    display: block;
+  }
+  .printRack {
+    position: absolute;
+    top: calc(var(--bar) + 16vw);
+    left: 4vw;
+    scale: 0.63;
+    transform-origin: left center;
+  }
+  .app .dock {
+    background: var(--paper);
+    backdrop-filter: blur(18px);
+    border-color: var(--line);
+    z-index: 5;
+  }
+}
+@media (max-width: 480px) {
+  .quickIdeas {
+    gap: 4px;
+  }
+  .quickIdeas button {
+    font-size: 11px;
+  }
+  .printRack {
+    left: 4vw;
+    top: calc(var(--bar) + 15vw);
+    scale: 0.53;
+  }
+  .sampleLabel small {
+    display: none;
+  }
+  .sampleLabel {
+    padding: 10px 4px 6px;
+  }
+  .sampleLabel svg {
+    width: 15px;
+  }
+  .sampleFlow {
+    padding: 5px;
+  }
+  .sampleLabel strong {
+    font-size: 13px;
+  }
+  .sampleFlow:before {
+    height: 15px;
+    top: -5px;
+  }
+  .workflowDeck {
+    gap: 20px 13px;
+    margin-bottom: 23px;
+  }
+  .skyHome .toolHeading {
+    padding-top: 17px;
+  }
+  .intro p {
+    font-size: 12px;
+  }
+  .intro h1 {
+    font-size: 11vw;
+  }
+  .app .heading h2 {
+    font-size: 17px;
+  }
+  .ideaField input {
+    font-size: 12px;
+  }
+  .wordmark img {
+    margin-right: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .quickIdeas span {
+    display: none;
+  }
+  .ideaField .inkBtn svg {
+    display: none;
+  }
+  .ideaField .inkBtn {
+    padding: 0 13px;
+  }
+  .sampleLabel svg {
+    display: none;
+  }
+  .app .heading .headingIcon {
+    display: none;
+  }
+  .wordmark {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skyScene > div,
+  .sampleFlow,
+  .postArt,
+  .sheet {
+    transition: none;
+  }
+  .intro,
+  .swoosh,
+  .sheet,
+  .flightMenu {
+    animation: none;
+  }
+}

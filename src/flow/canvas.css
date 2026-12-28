@@ -1,0 +1,520 @@
+.canvasApp {
+  --typeset: 'Inter Variable', 'Noto Sans SC Variable', sans-serif;
+}
+.board {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 66px minmax(0, 1fr);
+  overflow: hidden;
+}
+.boardTop,
+.board .row,
+.kit,
+.exportKit,
+.nodeTitle,
+.nodeFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.boardTop {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 0 18px;
+  gap: 12px;
+}
+.boardTop input {
+  font-size: 18px;
+  font-weight: 700;
+  max-width: 27vw;
+  width: 230px;
+}
+.boardTop small,
+.board small {
+  font-size: 12px;
+  color: var(--soft);
+}
+.board a.icon {
+  display: inline-grid;
+  place-items: center;
+}
+.board input,
+.board select,
+.board textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: var(--ink);
+  min-width: 0;
+}
+.boardTop input {
+  width: 230px;
+  background: none;
+  border-color: transparent;
+}
+.board input:focus,
+.board textarea:focus {
+  outline: 1px solid var(--hot);
+}
+.board button svg,
+.board a svg {
+  width: 17px;
+  height: 17px;
+}
+.board .icon:hover {
+  background: var(--hover);
+}
+.board .icon:disabled {
+  opacity: 0.35;
+}
+.stage {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.stage .react-flow {
+  --xy-background-color: var(--bg);
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-controls-button-background-color-hover: var(--hover);
+  --xy-minimap-background-color: var(--card);
+}
+.stage .react-flow__controls {
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.stage .react-flow__controls-button {
+  height: 32px;
+  width: 32px;
+}
+.stage .react-flow__minimap {
+  border-radius: 10px;
+  overflow: hidden;
+  bottom: 15px;
+  border: 1px solid var(--line);
+}
+.stage .react-flow__minimap svg {
+  width: 154px !important;
+  height: 102px !important;
+}
+.stage .react-flow__node-craft {
+  width: 268px;
+}
+.tile {
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+  border-radius: 15px;
+  box-shadow:
+    0 5px 18px #2824150e,
+    0 2px 4px #00000005;
+  border: 1px solid var(--line);
+  font-family: var(--typeset);
+}
+.tile.chosen,
+.react-flow__node:focus-visible .tile {
+  box-shadow:
+    0 0 0 2px var(--hot),
+    0 6px 16px #c1371120;
+}
+.tile.broken {
+  border-color: #de6242;
+}
+.nodeTitle {
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 670;
+}
+.nodeMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e3ebff;
+  color: #3258a2;
+  font: 700 10px Arial;
+}
+.nodeMark.type-image {
+  background: #ffe4d5;
+  color: #b8421d;
+}
+.nodeMark.type-palette {
+  background: #e2f3dd;
+  color: #33754d;
+}
+.nodeMark svg,
+.nodeTitle > svg {
+  width: 16px;
+  height: 16px;
+}
+.nodeBody {
+  margin: 0 13px;
+  overflow: hidden;
+  min-height: 66px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.nodeBody pre,
+.inspectBody pre {
+  font:
+    13px/1.65 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 186px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px;
+}
+.nodeImage {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+.nodeColors,
+.pigments {
+  display: flex;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.nodeColors div {
+  height: 82px;
+  flex: 1;
+}
+.board .pigments input {
+  width: 20%;
+  height: 44px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+.nodeFoot {
+  font-size: 11px;
+  color: var(--soft);
+  padding: 11px 15px;
+}
+.nodeFoot b {
+  font: 600 11px monospace;
+}
+.nodeEmpty,
+.nodeError {
+  font-size: 13px;
+  color: var(--soft);
+  padding: 16px 12px;
+  overflow-wrap: anywhere;
+}
+.nodeError {
+  color: #c4502f;
+}
+.complete {
+  color: #36a883;
+}
+.spinning {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.stage .react-flow__handle {
+  width: 14px;
+  height: 14px;
+  background: #657cbd;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 1px #70707056;
+}
+.stage .port-image {
+  background: #ef6536;
+}
+.stage .port-palette {
+  background: #4a9d68;
+}
+.stage .react-flow__handle:hover {
+  box-shadow: 0 0 0 5px #ef65363a;
+}
+.floater {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 7px 26px #2c231111,
+    0 1px 3px #0000000d;
+  position: absolute;
+  z-index: 6;
+  padding: 6px;
+}
+.kit {
+  left: 18px;
+  top: 16px;
+  gap: 3px;
+}
+.kit .inkBtn {
+  height: 35px;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+.nodeMenu,
+.inspector {
+  padding: 13px 15px;
+  width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nodeMenu {
+  top: 74px;
+  left: 18px;
+  max-height: calc(100% - 150px);
+}
+.nodeOptions,
+.inspectBody {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.nodeOptions button {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 8px;
+  justify-content: flex-start;
+  border-radius: 8px;
+}
+.nodeOptions button:hover {
+  background: var(--hover);
+}
+.inspector {
+  right: 18px;
+  top: 16px;
+  width: 320px;
+  max-height: calc(100% - 40px);
+  border-radius: 16px;
+}
+.inspectBody {
+  padding: 3px;
+}
+.inspectBody > * {
+  margin: 0 0 12px;
+}
+.inspectBody label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.inspectBody textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.inspectBody .link,
+.finalFile,
+.boardHint a {
+  color: var(--green);
+  font-weight: 600;
+}
+.inspectBody .previewPane {
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ideaAssist summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.ideaAssist textarea {
+  margin-top: 9px;
+}
+.ideaAssist pre {
+  font-size: 12px;
+}
+.exportKit,
+.detach {
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 15px 6px 8px;
+  white-space: nowrap;
+}
+.exportKit span {
+  color: var(--soft);
+  font-size: 12px;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+  margin-right: 5px;
+}
+.detach {
+  bottom: 80px;
+  color: var(--green);
+  padding: 10px;
+}
+.boardHint {
+  position: absolute;
+  pointer-events: none;
+  top: 46%;
+  width: 100%;
+  text-align: center;
+  color: var(--soft);
+}
+.boardHint a {
+  pointer-events: auto;
+}
+.canvasApp .toast {
+  z-index: 30;
+  bottom: 84px;
+  max-width: 90vw;
+}
+.board .explain {
+  color: var(--soft);
+  line-height: 1.8;
+  margin-top: 15px;
+}
+@media (max-width: 850px) {
+  .boardTop {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .boardTop small,
+  .stage .react-flow__minimap,
+  .saveWork span {
+    display: none;
+  }
+  .boardTop input {
+    font-size: 15px;
+  }
+  .boardTop .secondary {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 730px) {
+  .board {
+    grid-template-rows: 56px minmax(0, 1fr);
+  }
+  .boardTop img,
+  .boardTop button[title='切换主题'] {
+    display: none;
+  }
+  .boardTop input {
+    max-width: 40vw;
+    flex: 1;
+    padding: 6px 2px;
+  }
+  .boardTop .space {
+    display: none;
+  }
+  .boardTop .inkBtn {
+    font-size: 13px;
+    gap: 4px;
+    padding: 0 8px;
+    height: 35px;
+  }
+  .boardTop .icon {
+    width: 30px;
+    flex: none;
+  }
+  .kit {
+    top: 10px;
+    left: 10px;
+  }
+  .kit .icon {
+    height: 32px;
+    width: 32px;
+  }
+  .nodeMenu {
+    left: 10px;
+    top: 66px;
+    width: min(300px, 93vw);
+    max-height: calc(100% - 144px);
+  }
+  .inspector {
+    top: auto;
+    bottom: 4px;
+    left: 4px;
+    width: calc(100% - 8px);
+    max-height: 54%;
+    z-index: 9;
+    gap: 1px;
+    padding: 8px 13px;
+  }
+  .exportKit {
+    left: auto;
+    right: 9px;
+    bottom: 20px;
+    transform: none;
+    gap: 6px;
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  .stage .react-flow__controls {
+    margin: 10px;
+  }
+  .stage .react-flow__handle {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.webPreview {
+  width: 100%;
+  border: 0;
+  height: 380px;
+}
+.zipAll {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--hover);
+  padding: 5px;
+  border-radius: 6px;
+}
+.zipAll:hover {
+  color: var(--green);
+}
+@media (max-width: 400px) {
+  .exportKit span {
+    display: none;
+  }
+}
+.miniWeb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  background: #19191d;
+  color: #fff;
+  padding: 16px 10px;
+}
+.miniWeb img {
+  width: 44%;
+  object-fit: contain;
+}
+.miniWeb b {
+  font-size: 16px;
+  max-height: 142px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.miniWeb b:before {
+  content: '01 /';
+  display: block;
+  font-size: 10px;
+  color: #ff6744;
+  margin-bottom: 7px;
+}
+@media (max-width: 730px) {
+  .canvasApp .toast {
+    bottom: auto;
+    top: 120px;
+    pointer-events: none;
+  }
+}

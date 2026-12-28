@@ -1,0 +1,270 @@
+.winScene {
+  background: linear-gradient(140deg, #042137, #2a5575 60%, #201634);
+}
+.winScene .wallArt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.winScene .wallArt:after {
+  background: rgb(2 12 28 / var(--veil));
+}
+.winScene[data-theme='flat'] {
+  background: #10273e;
+}
+.winScene[data-theme='classic'] {
+  background: linear-gradient(145deg, #104266, #218cad 52%, #3c325e);
+}
+.winScene[data-theme='koi'] {
+  background: #085966;
+}
+.winScene[data-theme='neon'] .wallArt:after,
+.winScene[data-theme='coast'] .wallArt:after,
+.winScene[data-theme='rooftop'] .wallArt:after {
+  display: none;
+}
+.winScene .wallArt > img,
+.winScene .wallArt > video {
+  object-position: 57% center;
+}
+@media (max-width: 760px) {
+  .winScene[data-theme='neon'] .wallArt > img {
+    object-position: 78% center;
+  }
+  .winScene[data-theme='coast'] .wallArt > img {
+    object-position: 36% center;
+  }
+  .winScene[data-theme='rooftop'] .wallArt > * {
+    object-position: 49% center;
+  }
+}
+.winHome .winDialog:has(.homeWalls) {
+  width: min(940px, 94vw);
+}
+.homeWalls header,
+.homeWalls footer,
+.weFilter,
+.weFilter > div,
+.weFilter label,
+.weTitle,
+.homeWalls footer label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.homeWalls header div {
+  flex: 1;
+}
+.homeWalls h2 {
+  font-size: 23px;
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+.homeWalls p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin: 4px 0;
+}
+.weFilter {
+  justify-content: space-between;
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+}
+.weFilter > div {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.weFilter label {
+  border: 1px solid #7d9bb446;
+  padding: 0 10px;
+  border-radius: 12px;
+  min-width: 0;
+  flex: 1;
+  max-width: 240px;
+}
+.weFilter label svg {
+  width: 17px;
+  height: 17px;
+  opacity: 0.78;
+}
+.winHome .weFilter:focus-within label {
+  border-color: #61bace;
+}
+.winHome .weFilter input[type='search']:focus {
+  outline: none;
+}
+.winHome .weFilter input[type='search'] {
+  background: transparent;
+  font-size: 14px;
+  padding: 9px 2px;
+}
+.weGrid {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-height: 47dvh;
+  min-height: 170px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+  scrollbar-gutter: stable;
+}
+.weGrid p {
+  grid-column: 1/-1;
+}
+.weTile {
+  position: relative;
+  min-width: 0;
+}
+.winHome .winDialog button.weChoose[aria-label] {
+  height: auto;
+  padding: 0;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: 15px;
+}
+.weFrame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #14384c, #2e5075);
+  color: white;
+}
+.weFrame.we-koi {
+  background: radial-gradient(ellipse at top, #3eaf9e, #064860);
+}
+.weFrame.we-classic {
+  background: linear-gradient(145deg, #104266, #218cad 52%, #3c325e);
+}
+.weFrame.we-flat {
+  background: #10273e;
+}
+.weFrame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.weTile:hover img {
+  transform: scale(1.045);
+}
+.winHome .winDialog .weFrame small {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 11px;
+  padding: 3px 8px;
+  background: #03112ac7;
+  border-radius: 7px;
+  color: white;
+}
+.weTitle {
+  padding: 8px 3px;
+  font-size: 14px;
+  gap: 5px;
+}
+.weTitle b,
+.homeWalls footer span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 540;
+}
+.weTitle svg {
+  width: 16px;
+  height: 16px;
+}
+.winHome .weTile button.weFav {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  background: #07162eb3;
+  color: #fff;
+  border-radius: 50%;
+}
+.winHome .weTile button.weFav:hover {
+  background: #07162efa;
+}
+.winHome .weTile button.weFav[aria-pressed='true'] {
+  color: #ff7894;
+}
+.weFav svg {
+  width: 16px;
+  height: 16px;
+}
+.weTile[data-selected='true'] .weFrame {
+  outline: 2px solid #198ba2;
+  outline-offset: 1px;
+}
+.winNeon .weTile[data-selected='true'] .weFrame {
+  outline-color: #72edff;
+}
+.homeWalls footer {
+  margin-top: 16px;
+  border-top: 1px solid #819cb042;
+  padding-top: 16px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.homeWalls footer span {
+  max-width: 53%;
+}
+.homeWalls footer label {
+  margin-left: auto;
+  cursor: pointer;
+}
+.homeWalls footer input {
+  accent-color: #06a8b1;
+}
+.weWeb p {
+  margin: 14px 0;
+}
+.weWeb button {
+  border: 1px solid #83bec06b;
+  margin: 5px;
+}
+@media (max-width: 760px) {
+  .weGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: 42dvh;
+  }
+  .weFilter label {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .weFilter {
+    margin: 12px 0 6px;
+  }
+  .winDialog .weFilter button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .homeWalls header p {
+    font-size: 12px;
+  }
+  .weTitle {
+    font-size: 13px;
+  }
+  .homeWalls footer {
+    font-size: 12px;
+    margin-top: 6px;
+    padding-top: 10px;
+  }
+  .winHome .weTile button.weFav {
+    right: 4px;
+    top: 4px;
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "TaoTao Tools 创意工具箱",
+  "short_name": "TaoTao Tools",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#f5f5f2",
+  "theme_color": "#f5f5f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    { "name": "灵感工坊", "url": "./#color?idea=1" },
+    {
+      "name": "JSON 格式化",
+      "url": "./#json"
+    },
+    {
+      "name": "Kafka 浏览器",
+      "url": "./#kafka"
+    }
+  ]
+}

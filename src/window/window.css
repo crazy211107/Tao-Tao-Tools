@@ -1,0 +1,1100 @@
+.winHome {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1768a1;
+  color: white;
+  font-family: 'DM Sans Variable', 'Microsoft YaHei UI', sans-serif;
+  --gutter: 6.8vw;
+  text-shadow: 0 2px 14px #082b4c4a;
+}
+.winScene,
+.winHome:before {
+  position: absolute;
+  inset: -9px;
+  z-index: -2;
+  transition: transform 0.75s ease-out;
+  pointer-events: none;
+}
+.winScene > * {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 57% center;
+}
+.winHome:before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #052d5b33, transparent 24%, transparent 54%, #02181160 79%, #001712bd),
+    linear-gradient(90deg, #00325333, transparent 60%);
+}
+.winRoof:before {
+  background:
+    linear-gradient(90deg, #07143690, transparent 78%), linear-gradient(#001a3455, transparent 56%, #061323bb);
+}
+.winHome button,
+.winHome a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  text-shadow: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+  line-height: 1.5;
+}
+.winHome button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.winHome button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.winHome button:focus-visible,
+.winHome a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.winHome svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+.winTop,
+.winTop > div,
+.winTop nav,
+.winBottom,
+.winClock > div {
+  display: flex;
+  align-items: center;
+}
+.winHome .winTop {
+  position: absolute;
+  top: 4%;
+  left: 3.7%;
+  right: 3.7%;
+  justify-content: space-between;
+  padding: 0;
+}
+.winTop > div {
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.7px;
+  gap: 11px;
+}
+.winTop img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.winTop nav {
+  gap: 3px;
+  background: #103a6038;
+  border: 1px solid #ffffff50;
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: 4px 7px;
+}
+.winHome button[aria-label] {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.winHome button[aria-label]:hover {
+  background: #ffffff2b;
+}
+.winClock {
+  position: absolute;
+  left: var(--gutter);
+  top: 21%;
+  user-select: none;
+}
+.winClock time {
+  font-size: clamp(104px, min(11.6vw, 19vh), 210px);
+  line-height: 1;
+  font-weight: 440;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.048em;
+  margin-left: -0.045em;
+}
+.winClock time span {
+  display: inline-block;
+  transform: translateY(-0.06em);
+  margin: 0 0.044em 0 0.009em;
+  font-size: 0.92em;
+}
+.winClock .winDate {
+  margin: 1.3vh 0 0 0.4vw;
+  font-size: clamp(17px, 1.45vw, 25px);
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+.winHome i:not(.winOrb i) {
+  height: 0.85em;
+  width: 1px;
+  background: #ffffff85;
+  margin: 0 1em;
+}
+.winOrb {
+  display: block;
+  width: clamp(117px, min(12.6vw, 21vh), 230px);
+  aspect-ratio: 364/320;
+  position: relative;
+  margin-left: 1.65vw;
+  filter: drop-shadow(0 8px 10px #16558f26);
+}
+.winOrb canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.winOrb i {
+  position: absolute;
+  inset: 14% 26% 23% 17%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 23%, #fff6aa, #ffbe26 57%, #ed791a);
+}
+.winOrb i:after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(#fff, #c8defa);
+  height: 43%;
+  width: 100%;
+  border-radius: 50px;
+  left: 28%;
+  bottom: -12%;
+}
+.winBottom {
+  position: absolute;
+  bottom: 7.8%;
+  left: var(--gutter);
+  right: 5.2%;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+}
+.winBottom article {
+  max-width: min(44vw, 670px);
+  min-width: 0;
+  flex: 1;
+  color: #fff;
+}
+.winList button[aria-pressed='true'] svg {
+  fill: currentColor;
+  color: #ffc458;
+}
+.winHome .winLaunch {
+  background: #fffef9f5;
+  color: #132d32;
+  font-weight: 650;
+  border-radius: 48px;
+  min-height: 64px;
+  padding: 0 18px 0 24px;
+  gap: 12px;
+  box-shadow:
+    0 14px 36px #071a2c33,
+    inset 0 1px white;
+  text-shadow: none;
+  font-size: 17px;
+  white-space: nowrap;
+}
+.winLaunch:hover {
+  transform: translateY(-4px);
+  background: white;
+}
+.winLaunch kbd {
+  border: 1px solid #18384629;
+  background: #17373608;
+  box-shadow: 0 2px #18384621;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font:
+    600 13px 'DM Sans Variable',
+    sans-serif;
+  color: #546163;
+  margin-left: 5px;
+}
+.winHome .winDialog {
+  color: #183137;
+  text-shadow: none;
+  border: none;
+  background: transparent;
+  box-shadow: 0 25px 90px #0f1f3244;
+  width: min(810px, 92vw);
+  max-height: 86dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 26px;
+  overflow: auto;
+}
+.winDialog::backdrop {
+  background: #0c233d52;
+  backdrop-filter: blur(12px);
+}
+.winPaper {
+  padding: 26px;
+  background: #fafcfbfa;
+  animation: window-in 0.22s ease-out;
+}
+.winFind,
+.winTags,
+.winQuery,
+.winTabs,
+.winList > div,
+.winAct {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.winFind {
+  border-bottom: 1px solid #172f3821;
+  padding-bottom: 15px;
+}
+.winDialog input[type='search'],
+.winDialog select {
+  border: none;
+  min-width: 0;
+  outline-offset: 2px;
+  box-shadow: none;
+  padding: 10px;
+  font-size: 16px;
+  color: inherit;
+  background: white;
+  border-radius: 12px;
+}
+.winDialog input[type='search'] {
+  flex: 1;
+}
+.winFind input[type='search'] {
+  font-size: 21px;
+  background: transparent;
+}
+.winDialog input[type='search']:focus {
+  outline: 2px solid #27867b69;
+}
+.winDialog .winFind input[type='search']:focus {
+  outline: none;
+}
+.winDialog .winFind:focus-within {
+  border-color: #277469;
+}
+.winList span {
+  font-weight: 400;
+}
+.winDialog button,
+.winDialog a {
+  font-weight: 550;
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.winDialog button:hover,
+.winDialog a:hover,
+.winFind button {
+  background: #e6edeb;
+}
+.winDialog button[aria-pressed='true'],
+.winAct button:first-child,
+.winImport button {
+  background: #174d46;
+  color: #fff;
+}
+.winTags {
+  flex-wrap: wrap;
+  margin: 18px 0;
+  gap: 4px;
+}
+.winTools {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-height: min(52dvh, 480px);
+  min-height: 28dvh;
+  gap: 5px;
+  overflow: auto;
+  align-content: start;
+}
+.winTools p {
+  grid-column: 1/-1;
+}
+.winTools button {
+  flex-direction: column;
+  padding: 14px 4px;
+}
+.winTools .toyIcon {
+  height: 58px;
+  width: 58px;
+  transition: transform 0.2s;
+}
+.winTools button:hover .toyIcon {
+  transform: translateY(-3px) rotate(-5deg);
+}
+.winTools .toyIcon.localIcon {
+  width: 46px;
+  height: 46px;
+  margin: 6px;
+  border-radius: 17px;
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 2px 3px #ffffff60,
+    inset 0 -4px 3px #0002,
+    0 4px 8px #143c5920;
+}
+.winTools .localIcon svg {
+  width: 29px;
+  height: 29px;
+}
+.winTabs {
+  gap: 3px;
+  margin-bottom: 18px;
+}
+.winTabs button:last-child {
+  margin-left: auto;
+}
+.winQuery select {
+  max-width: 37%;
+}
+.winCount,
+.winDetail small,
+.winList small {
+  color: #4b7069;
+  font-size: 14px;
+}
+.winCount {
+  margin: 15px 0;
+}
+.winList {
+  max-height: 48dvh;
+  min-height: 32dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.winList > div {
+  border-top: 1px solid #1735341c;
+  padding: 4px 0;
+}
+.winList > div button:first-child {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+}
+.winList b {
+  margin-left: 13px;
+  font-size: 16px;
+}
+.winList span {
+  display: block;
+  font-size: 14px;
+  color: #55666c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+}
+.winDetail,
+.winImport {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.winDetail h2,
+.winImport h3 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+.winDetail p,
+.winImport p {
+  font-size: 17px;
+  line-height: 1.85;
+  margin: 16px 0;
+}
+.winDetail pre {
+  white-space: pre-wrap;
+}
+.winDetail a,
+.winImport a {
+  color: #126356;
+}
+.winAct {
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+.winImport label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+@keyframes window-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 760px) {
+  .winHome {
+    --gutter: 6vw;
+  }
+  .winHome .winTop {
+    left: 5%;
+    right: 5%;
+    top: 3%;
+  }
+  .winTop > div {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .winTop img {
+    width: 32px;
+    height: 32px;
+  }
+  .winTop nav {
+    padding: 2px;
+    gap: 0;
+  }
+  .winTop button[aria-label] {
+    width: 36px;
+    height: 36px;
+  }
+  .winScene > * {
+    object-position: 36% center;
+  }
+  .winRoof .winScene > * {
+    object-position: 49% center;
+  }
+  .winClock time {
+    font-size: min(21vw, 16vh);
+  }
+  .winClock {
+    top: 20%;
+  }
+  .winOrb {
+    width: 23vw;
+  }
+  .winClock .winDate {
+    font-size: 15px;
+  }
+  .winBottom {
+    align-items: start;
+    flex-direction: column;
+    gap: 26px;
+    bottom: max(5%, env(safe-area-inset-bottom));
+    right: var(--gutter);
+  }
+  .winBottom article {
+    max-width: 100%;
+    width: 100%;
+  }
+  .winHome .winLaunch {
+    min-height: 50px;
+    font-size: 15px;
+    padding: 0 20px;
+  }
+  .winLaunch kbd {
+    display: none;
+  }
+  .winTools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .winPaper {
+    padding: 16px;
+  }
+  .winDialog button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .winDetail,
+  .winImport {
+    padding: 0;
+  }
+  .winDialog .winTags {
+    max-height: 92px;
+    overflow: auto;
+  }
+  .winHome:before {
+    background: linear-gradient(#052d5b3b, #06407333 38%, #071c2b66 55%, #021214da 95%);
+  }
+}
+@media (max-height: 575px) {
+  .winHome .winTop {
+    top: 3%;
+  }
+  .winClock {
+    top: 19%;
+  }
+  .winClock time {
+    font-size: 16vh;
+  }
+  .winOrb {
+    width: 17vh;
+  }
+  .winBottom {
+    bottom: 4%;
+    flex-direction: row;
+    align-items: end;
+    gap: 12px;
+  }
+  .winHome .winLaunch {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .winLaunch kbd {
+    display: none;
+  }
+  .winHome .winTop nav {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winHome * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.winNeon {
+  background: #061328;
+  --accent: #6df1ff;
+  text-shadow: 0 2px 18px #052449aa;
+}
+.winNeon:before {
+  background:
+    linear-gradient(0deg, #020a1dea, transparent 29%, transparent 83%, #020b2044),
+    radial-gradient(ellipse at left bottom, #020919b0, transparent 57%);
+}
+.winNeon .winOrb {
+  filter: drop-shadow(0 0 11px #3bd4ff57);
+  width: clamp(94px, min(11.2vw, 19vh), 212px);
+}
+.winNeon .winOrb i {
+  background: linear-gradient(155deg, #18faff, #083b8c 50%, #fa3578);
+}
+.winNeon .winOrb i:after {
+  background: none;
+  inset: 29% -34%;
+  width: auto;
+  border: 3px solid var(--accent);
+  transform: rotate(-19deg);
+  border-radius: 50%;
+}
+.winNeon .winClock time {
+  font-weight: 420;
+  text-shadow: 0 2px 24px #1493ca61;
+}
+.winNeon .winClock time span {
+  color: var(--accent);
+}
+.winNeon .winTop nav {
+  background: #08152897;
+  border-color: #95eafe55;
+}
+.winNeon .winLaunch {
+  background: #9bf6ff;
+  color: #031b2b;
+  box-shadow:
+    inset 0 1px white,
+    0 0 30px #20eafa33;
+}
+.winNeon .winLaunch kbd {
+  color: #13455c;
+  border-color: #02466138;
+}
+.winNeon .winLaunch:hover {
+  background: #ccfbff;
+}
+.winNeon .winPaper {
+  background: #0a182df5;
+  color: #f0faff;
+}
+.winNeon .winDialog {
+  box-shadow:
+    0 24px 70px #01061d88,
+    0 0 0 1px #8ae1ff66;
+}
+.winNeon .winDialog::backdrop {
+  background: #0512236b;
+}
+.winNeon .winDialog button[aria-pressed='true'],
+.winNeon .winAct button:first-child,
+.winNeon .winImport button {
+  background: #8febff;
+  color: #051830;
+}
+.winNeon .winFind button,
+.winNeon .winDialog button:hover {
+  background: #9ddcff26;
+  color: white;
+}
+.winNeon .winDialog input,
+.winNeon .winDialog select {
+  color-scheme: dark;
+  background: #142c48;
+  color: white;
+}
+.winNeon .winDialog input::placeholder {
+  color: #a1bace;
+}
+.winNeon .winFind input {
+  background: transparent;
+}
+.winNeon .winList span {
+  color: #bed2df;
+}
+.winNeon .winDialog small,
+.winNeon .winCount,
+.winNeon .winDialog a {
+  color: var(--accent);
+}
+.winNeon .winDialog a:hover {
+  background: #154161;
+}
+.winNeon .winList > div {
+  border-color: #658eac44;
+}
+.winNeon .winDialog input:focus {
+  outline-color: var(--accent);
+}
+.winNeon .winFind {
+  border-color: #8ae1ff4a;
+}
+@media (max-width: 760px) {
+  .winNeon .winScene > * {
+    object-position: 78% center;
+  }
+  .winNeon .winClock {
+    top: 14%;
+  }
+  .winNeon .winOrb {
+    width: 21vw;
+  }
+  .winNeon .winClock time {
+    font-size: min(17vw, 15vh);
+  }
+  .winNeon:before {
+    background: linear-gradient(0deg, #020617ed, #031228a1 25%, transparent 54%, #03112766 84%, #020819b0);
+  }
+  .winNeon .winDate {
+    font-size: 13px;
+  }
+  .winNeon .winBottom {
+    gap: 18px;
+  }
+}
+/* Keep navigation next to the heading so longer cards have room for text. */
+.winBottom article.radioCard {
+  --ice: #72f0fe;
+  --signal: #ff915f;
+  position: relative;
+  isolation: isolate;
+  max-width: min(50vw, 655px);
+  border-radius: 24px;
+  background: linear-gradient(107deg, rgba(7, 22, 43, 0.91), rgba(11, 27, 49, 0.68) 70%, rgba(24, 35, 64, 0.69));
+  backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid #a7edff42;
+  box-shadow:
+    0 16px 54px #01081640,
+    inset 0 1px #ffffff0a;
+  padding: 16px clamp(21px, 2.1vw, 36px) 14px;
+  font-family: 'DM Sans Variable', 'Noto Sans SC Variable', 'Microsoft YaHei', sans-serif;
+  text-shadow: none;
+}
+.winBottom article.radioCard:before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 7%;
+  width: 46%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7af6ff, transparent);
+  box-shadow: 0 0 14px #41daff4d;
+}
+.radioHead,
+.radioTransport,
+.radioWave {
+  display: flex;
+  align-items: center;
+}
+.radioHead {
+  gap: 13px;
+}
+.radioHead button:first-child {
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: 0.09em;
+  color: var(--ice);
+}
+.radioWave {
+  height: 24px;
+  gap: 2.6px;
+}
+.radioWave b {
+  width: 2.5px;
+  background: var(--ice);
+  border-radius: 6px;
+  box-shadow: 0 0 9px #29edff61;
+  animation: radio-signal 1.5s ease-in-out infinite alternate;
+}
+.radioWave b:nth-child(3) {
+  background: #cdfaff;
+}
+.radioSlash {
+  font:
+    14px Consolas,
+    monospace;
+  color: #bbdcff80;
+}
+.winHome .radioTopic {
+  color: #e4eefc;
+  font-size: 14px;
+  font-weight: 540;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 45%;
+}
+.winHome .radioTopic svg {
+  height: 15px;
+  width: 15px;
+  opacity: 0.85;
+}
+.winHome .radioRead {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  transition: transform 0.25s;
+}
+.winHome .radioRead:active {
+  transform: scale(0.99);
+}
+.radioSheet {
+  display: block;
+  animation: radio-in 0.56s cubic-bezier(0.18, 0.66, 0.22, 1) both;
+  padding: 8px 0 14px;
+}
+.radioSheet strong,
+.radioSheet > span,
+.radioSheet code {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.radioSheet strong {
+  font-size: clamp(24px, 2.12vw, 34px);
+  font-weight: 700;
+  line-height: 1.43;
+  letter-spacing: 0.008em;
+  text-wrap: balance;
+  -webkit-line-clamp: 2;
+  color: #f7fbff;
+}
+.radioSheet strong svg {
+  display: inline;
+  vertical-align: middle;
+  margin-left: 9px;
+  color: var(--ice);
+  opacity: 0.75;
+  transition: transform 0.22s;
+}
+.radioRead:hover .radioSheet svg {
+  transform: translate(2px, -2px);
+}
+.radioSheet > span,
+.radioSheet code {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.17vw, 19px);
+  line-height: 1.87;
+  font-weight: 410;
+  letter-spacing: 0.033em;
+  color: #d3e4f4;
+  text-wrap: pretty;
+}
+.radioSheet em {
+  color: #98f3ff;
+  font-weight: 640;
+  font-style: normal;
+}
+.radioSheet code {
+  font:
+    500 16px/1.7 Consolas,
+    monospace;
+  color: #98f6ff;
+}
+.radioSheet code:before {
+  content: '$ ';
+  color: var(--signal);
+}
+.radioTransport {
+  margin-left: auto;
+  gap: 3px;
+  margin-right: -7px;
+}
+.radioTransport button[aria-label] {
+  width: 35px;
+  height: 35px;
+  color: #bceaf9;
+}
+.radioTransport button[aria-label]:disabled {
+  opacity: 0.37;
+}
+.radioTransport button[aria-label]:not(:disabled):hover {
+  background: #77eafa24;
+  color: white;
+}
+.radioTransport svg {
+  width: 20px;
+  height: 20px;
+}
+.radioCard[data-paused='true'] .radioWave b {
+  animation-play-state: paused;
+}
+.radioUrl {
+  word-break: break-all;
+  user-select: text;
+  font-size: 14px !important;
+  color: inherit;
+}
+.winHome .winClassic {
+  white-space: nowrap;
+}
+@keyframes radio-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes radio-signal {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 760px) {
+  .winBottom article.radioCard {
+    max-width: 100%;
+    padding: 10px 18px 9px;
+    border-radius: 19px;
+    flex: none;
+  }
+  .radioSheet {
+    padding: 4px 0 9px;
+  }
+  .radioSheet strong {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .radioSheet strong svg {
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+  }
+  .radioSheet > span,
+  .radioSheet code {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-top: 7px;
+  }
+  .radioHead {
+    gap: 9px;
+  }
+  .radioHead button:first-child,
+  .winHome .radioTopic {
+    font-size: 13px;
+  }
+  .winHome .winClassic {
+    padding: 5px;
+  }
+  .winDialog .winFind {
+    gap: 5px;
+  }
+  .winDialog .winFind input {
+    font-size: 16px;
+  }
+}
+@media (max-height: 700px) {
+  .winClock {
+    top: 15%;
+  }
+  .winClock time {
+    font-size: min(10vw, 16vh);
+  }
+  .winClock .winOrb {
+    width: 16vh;
+  }
+  .winBottom {
+    bottom: 4%;
+  }
+  .winBottom article.radioCard {
+    padding: 8px 18px;
+  }
+  .radioSheet strong {
+    font-size: 20px;
+    -webkit-line-clamp: 1;
+  }
+  .radioSheet > span,
+  .radioSheet code {
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-line-clamp: 2;
+  }
+  .radioSheet {
+    padding: 2px 0 6px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .winClock .winDate {
+    display: none;
+  }
+  .winClock {
+    top: 17%;
+  }
+  .winClock time {
+    font-size: 13vh;
+  }
+  .winBottom article.radioCard {
+    max-width: 64%;
+    padding: 6px 15px;
+  }
+  .radioSheet > span,
+  .radioSheet code {
+    -webkit-line-clamp: 1;
+    margin-top: 1px;
+  }
+  .radioSheet strong {
+    font-size: 16px;
+  }
+  .radioHead {
+    height: 26px;
+  }
+}
+
+.radioSettings {
+  padding: 10px 8px 16px;
+}
+.radioSettings h3 {
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+.radioAuto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.radioAuto input[type='checkbox'] {
+  appearance: none;
+  display: block;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  border: none;
+  background: #91a1b8;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 3px;
+  margin: 0;
+}
+.radioAuto input:checked {
+  background: #087c82;
+}
+.winNeon .radioAuto input:checked {
+  background: #72eaff;
+}
+.radioAuto input:before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.16s;
+}
+.radioAuto input:checked:before {
+  transform: translateX(20px);
+}
+.winNeon .radioAuto input:checked:before {
+  background: #102b41;
+}
+.radioSettings fieldset {
+  border: none;
+  margin: 24px 0 14px;
+  padding: 0;
+}
+.radioSettings legend {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.radioSettings fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radioSettings fieldset button {
+  border: 1px solid #89a9b555;
+  min-width: 75px;
+}
+.radioSettings p {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+@media (max-width: 560px) {
+  .winTabs {
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+  .winDialog .winTabs button {
+    padding: 6px 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .winDialog .winTabs button[aria-label] {
+    width: 28px;
+  }
+  .radioHead {
+    gap: 6px;
+  }
+  .radioTransport button[aria-label] {
+    height: 32px;
+    width: 31px;
+  }
+  .radioHead .radioTopic {
+    display: block;
+    max-width: 30%;
+  }
+  .radioTopic svg {
+    vertical-align: middle;
+  }
+  .radioSettings fieldset div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,499 @@
+.app[data-art='yes'] {
+  isolation: isolate;
+  --glass: color-mix(in srgb, var(--card) var(--panelAlpha), transparent);
+  --rim: color-mix(in srgb, var(--card) 55%, transparent);
+}
+.app .wallArt {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  contain: strict;
+  background: #143849;
+}
+.app .wallArt.pond,
+.app .wallThumb.koi {
+  background:
+    radial-gradient(ellipse at 64% 10%, #39a69880, transparent 58%),
+    radial-gradient(ellipse at 20% 80%, #18818c, #065062 75%, #042e49);
+}
+.wallArt > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+  filter: blur(var(--frost));
+}
+.wallArt:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(5 13 31 / var(--veil));
+}
+.wallArt.pond:after {
+  background: radial-gradient(ellipse at 55% 22%, transparent 25%, #0229398a), rgb(2 16 32 / var(--veil));
+}
+.app[data-art='yes'].toolDesk .masthead,
+.app[data-art='yes'].toolDesk :is(.shortcutTray, .indexRow, .detailTitle, .finder:not(.showScene), .empty),
+.app[data-art='yes'].directory .catalog article {
+  background: var(--glass);
+  backdrop-filter: blur(12px) saturate(120%);
+  border-color: var(--rim);
+  box-shadow: 0 3px 14px #05203612;
+}
+.app[data-art='yes'].directory .catalog article:hover {
+  background: var(--card);
+  box-shadow: 0 9px 26px #071d3930;
+}
+.app[data-art='yes'] .indexRow,
+.app[data-art='yes'] .detailTitle {
+  padding: 9px 12px;
+  border-radius: 15px;
+  border: 1px solid var(--rim);
+}
+.app[data-art='yes'].directory .finder.showScene {
+  background: linear-gradient(90deg, #021d353d, transparent 63%);
+  border-radius: 20px;
+}
+.app[data-art='yes'].directory .finder.showScene h1 {
+  color: white;
+  text-shadow: 0 3px 16px #001b32a6;
+}
+.app[data-art='yes'] .showScene .handTitle {
+  color: #ffde98;
+  text-shadow: 0 2px 10px #00182b88;
+}
+.app[data-art='yes'] .finder.showScene .searchWell {
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+.app .wallNow,
+.app .exitView {
+  position: absolute;
+  bottom: 15px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  padding: 5px 9px;
+  gap: 2px;
+  background: #061e36a3;
+  color: white;
+  box-shadow: 0 6px 18px #0616381a;
+  backdrop-filter: blur(15px);
+  border: 1px solid #ffffff36;
+}
+.app .exitView {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  padding: 10px 16px;
+  gap: 9px;
+}
+.app[data-pure='yes'] > .body,
+.app[data-pure='yes'] > .dock {
+  display: none;
+}
+.app[data-pure='yes'] .wallArt:after {
+  display: none;
+}
+.app[data-pure='yes'] .wallArt > * {
+  filter: none;
+}
+.app .wallNow button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  font-size: 13px;
+  min-height: 34px;
+  border-radius: 20px;
+  color: inherit;
+}
+.app .wallNow button:hover,
+.app .exitView:hover {
+  background: #071d37cc;
+}
+.wallNow span {
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 15vw;
+  text-overflow: ellipsis;
+}
+.wallNow small {
+  color: #d7f9ff;
+}
+.app :is(.wallNow, .exitView, .wallGallery) svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.app.toolDesk .atlasNav .jump-wall svg {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 7px;
+  color: var(--green);
+}
+.app .popup:has(.wallGallery) {
+  width: min(950px, 95vw);
+  max-height: 94dvh;
+  border-radius: 23px;
+}
+.app .popup:has(.wallGallery) > section {
+  padding: 0;
+}
+.wallGallery {
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  padding: 22px 24px 18px;
+}
+.wallHeading,
+.wallFilters,
+.wallFilters label,
+.wallGallery button:not(.wallPick),
+.wallTabs,
+.wallStatus,
+.wallFoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.wallHeading h2 {
+  font-size: 22px;
+  margin: 0;
+}
+.app .wallHeading > svg {
+  width: 24px;
+  height: 24px;
+}
+.wallHeading span,
+.wallStatus span,
+.wallFoot small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.wallHeading button,
+.wallStatus button {
+  margin-left: auto;
+}
+.wallGallery button:not(.wallPick, .wallFav, .primary) {
+  padding: 8px 11px;
+  font-size: 13px;
+  border-radius: 10px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.wallGallery button:not(.wallPick, .wallFav, .primary):hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.wallFilters {
+  margin: 14px 0 9px;
+}
+.wallFilters label {
+  background: var(--face);
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  height: 41px;
+  flex: 1;
+  border-radius: 11px;
+  min-width: 0;
+}
+.wallFilters input {
+  background: none;
+  border: none;
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  height: 36px;
+}
+.wallTabs {
+  overflow: auto;
+  flex-shrink: 0;
+  padding: 0 0 11px;
+  gap: 4px;
+}
+.wallGallery .wallTabs button[aria-pressed='true'] {
+  background: var(--accentSurface);
+  color: var(--onAccent);
+}
+.wallGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  overflow: auto;
+  min-height: 105px;
+  max-height: 47vh;
+  padding: 5px 5px 8px;
+  align-content: start;
+}
+.wallCard {
+  position: relative;
+  min-width: 0;
+}
+.wallPick {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.wallPick b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 8px 33px 6px 3px;
+  font-size: 13px;
+}
+.app .wallFav {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 8px;
+  color: var(--soft);
+}
+.wallFav[aria-pressed='true'] svg {
+  fill: #ff7047;
+  color: #ff7047;
+}
+.wallThumb {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1.83;
+  place-items: center;
+  overflow: hidden;
+  background: var(--hover);
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+.wallThumb.classic > svg {
+  display: none;
+}
+.wallThumb.classic {
+  background: url('./toys/day.webp') right center/cover;
+}
+.wallThumb.flat {
+  background: linear-gradient(122deg, #e8f0fb 49.9%, #1c2945 50%);
+  color: #fc9420;
+}
+.wallThumb.koi {
+  color: #ffda8c;
+}
+.app .wallThumb > svg {
+  width: 36px;
+  height: 36px;
+}
+.wallThumb img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.wallThumb small,
+.wallThumb i {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: #061a32bf;
+  color: white;
+  border-radius: 6px;
+  font: 500 11px/1.2 sans-serif;
+  padding: 4px 6px;
+}
+.wallThumb i {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+  left: auto;
+  display: grid;
+  place-items: center;
+  background: #f45a22;
+  border-radius: 50%;
+  padding: 4px;
+}
+.wallPick:hover .wallThumb {
+  outline: 2px solid var(--soft);
+}
+.wallCard[data-current='true'] .wallThumb {
+  outline: 2px solid #fb682e;
+  outline-offset: 2px;
+}
+.wallSettings {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.wallStatus b {
+  max-width: 50%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wallSliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 6px 0 12px;
+}
+.wallSliders label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.wallSliders span {
+  float: right;
+  color: var(--soft);
+  font-weight: 400;
+}
+.wallSliders input {
+  display: block;
+  accent-color: #e75a25;
+  width: 100%;
+  margin: 7px 0 0;
+  cursor: pointer;
+}
+.wallGallery .wallFoot button {
+  margin-left: auto;
+  min-width: 80px;
+  justify-content: center;
+}
+.wallConsent {
+  display: flex;
+  align-items: center;
+  background: var(--risk);
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.app .wallConsent button {
+  margin-left: auto;
+  color: var(--green);
+}
+@media (max-width: 1000px) {
+  .wallGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 730px) {
+  .app[data-art='yes'].directory .finder.showScene {
+    height: 202px;
+  }
+  .app .wallNow {
+    position: static;
+    align-self: flex-end;
+    order: 3;
+    margin-top: 10px;
+    padding: 2px 6px;
+  }
+  .app .wallNow button {
+    font-size: 12px;
+    padding: 6px;
+    min-height: 30px;
+  }
+  .app .wallNow span {
+    max-width: 24vw;
+  }
+  .app .wallNow small {
+    display: none;
+  }
+  .app[data-art='yes'] .indexRow,
+  .app[data-art='yes'] .detailTitle {
+    padding: 7px;
+  }
+  .wallGallery {
+    padding: 14px;
+  }
+  .wallHeading h2 {
+    font-size: 18px;
+  }
+  .wallHeading span {
+    display: none;
+  }
+  .wallGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wallSliders {
+    gap: 12px;
+  }
+  .wallGallery button:not(.wallPick, .wallFav, .primary) {
+    padding: 7px 8px;
+  }
+  .wallStatus b {
+    max-width: 33%;
+  }
+  .wallSliders label,
+  .wallFoot small {
+    font-size: 12px;
+  }
+  .wallSliders span {
+    font-size: 10px;
+  }
+  .wallSettings {
+    padding-top: 3px;
+  }
+}
+@media (max-height: 550px) {
+  .wallGallery {
+    max-height: none;
+  }
+  .wallGrid {
+    min-height: 160px;
+  }
+}
+@media (max-width: 970px) {
+  .app.toolDesk .atlasNav .jump-wall {
+    display: none;
+  }
+}
+.app .wallGallery .wallFoot .primary {
+  background: var(--accentSurface);
+  color: var(--onAccent);
+}
+.app[data-art='yes'].inside
+  :is(.workspace .panel, .workspace .config, .tdgrid > section, .kstart > section, .kprofiles) {
+  background-color: var(--glass);
+  backdrop-filter: blur(10px);
+}
+.app[data-art='yes'].directory .finder.showScene {
+  background: linear-gradient(90deg, #021d3545, transparent 64%);
+}
+/* Keep the rooftop portrait in the open space between the search and wallpaper controls. */
+.app.directory[data-wall='rooftop']:not([data-pure]) .wallArt > video {
+  --crop: clamp(0px, calc(56vh - 24vw - 80px), 18vh);
+  top: calc(-1 * var(--crop));
+  height: calc(100% + var(--crop));
+}
+@media (min-width: 731px) {
+  .app.directory[data-wall='rooftop'] .finder.showScene .searchWell {
+    width: min(35vw, 560px);
+  }
+  .app.directory[data-wall='rooftop'] .finder.showScene {
+    height: clamp(215px, max(18.4vw, 29vh), 330px);
+  }
+}
+@media (max-width: 730px) {
+  .app.directory[data-wall='rooftop']:not([data-pure]) .wallArt > video {
+    --crop: clamp(0px, calc(50vh - 246px), 26vh);
+    object-position: 46% center;
+  }
+  .app.directory[data-wall='rooftop'] .finder.showScene {
+    height: clamp(218px, 30vh, 265px);
+  }
+  .app.directory[data-wall='rooftop'] .wallNow {
+    order: 0;
+    margin: 0 0 25px;
+    align-self: flex-start;
+  }
+  .app.directory[data-wall='rooftop'] .wallNow :is(span, button:nth-child(2), button:nth-child(4)) {
+    display: none;
+  }
+}
+@media (min-width: 731px) and (max-width: 900px) {
+  .app.directory[data-wall='rooftop'] .wallNow :is(span, small) {
+    display: none;
+  }
+}
